@@ -1,0 +1,12 @@
+{
+  "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+  "period_start": "2026-12-09T21:53:00.000Z",
+  "period_end": "2026-12-16T21:53:00.000Z",
+  "repository": "Zawh-cpu/test_avito_repo",
+  "stats_json": "{\"totals\": {\"issues_created\": 2, \"issues_closed\": 1, \"prs_created\": 1, \"prs_merged\": 0}, \"by_type\": {\"bug\": {\"issues_created\": 1, \"issues_closed\": 1, \"prs_created\": 0, \"prs_merged\": 0}, \"task\": {\"issues_created\": 1, \"issues_closed\": 0, \"prs_created\": 0, \"prs_merged\": 0}, \"pull_request\": {\"issues_created\": 0, \"issues_closed\": 0, \"prs_created\": 1, \"prs_merged\": 0}}, \"by_author\": {\"Zawh-cpu\": {\"issues_created\": 2, \"issues_closed\": 1, \"prs_created\": 1, \"prs_merged\": 0}}}",
+  "source": "simulated",
+  "annotation": "Explicit simulated previous week, allowed by assignment",
+  "sent_at": "",
+  "message_id": "",
+  "execution_id": "simulated-fixture"
+}

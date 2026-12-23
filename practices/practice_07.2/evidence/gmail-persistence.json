@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-23T23:01:26.597985+00:00",
+  "backup": "infrastructure/backups/20261223T230038Z",
+  "after_backup_restart": true,
+  "gmail_connected": true,
+  "active_workflows": {
+    "classifier": true,
+    "issues": true,
+    "weekly": true,
+    "autofix": true
+  },
+  "practice71_active": true,
+  "report_message_id": "1a2a51f4e7935a7a",
+  "report_sent_at": "2026-12-23T22:57:02.419Z",
+  "weekly_rows": 5
+}

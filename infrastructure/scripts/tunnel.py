@@ -3,7 +3,7 @@ import re
 import subprocess
 import time
 
-from config import INFRA, save_local
+from config import INFRA, save_local, config
 
 COMPOSE = ['docker', 'compose', '--env-file', '../.env', '--env-file', '.env.local']
 
@@ -19,7 +19,10 @@ def setup_tunnel():
         time.sleep(1)
     else:
         raise SystemExit('Tunnel did not provide a public URL; check compose logs tunnel')
-    save_local({'N8N_PUBLIC_URL': url, 'N8N_PROXY_HOPS': '1', 'N8N_SECURE_COOKIE': 'false'})
+    cfg = config()
+    save_local({'N8N_PUBLIC_URL': url,
+                'N8N_EDITOR_URL': 'http://localhost:' + cfg.get('N8N_PORT', '5678') + '/',
+                'N8N_PROXY_HOPS': '1', 'N8N_SECURE_COOKIE': 'false'})
     subprocess.run(COMPOSE + ['up', '-d', '--wait', 'n8n', 'runners'], cwd=INFRA, check=True)
     print('Public webhook endpoint:', url)
     print('Now run: python3 scripts/provision.py --activate')

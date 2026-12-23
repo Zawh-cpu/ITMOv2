@@ -12,6 +12,7 @@ if __name__ == '__main__':
     email = cfg.get('ACME_EMAIL', '')
     if '@' not in email or email.endswith('example.com'):
         raise SystemExit('Set ACME_EMAIL in .env')
-    save_local({'N8N_PUBLIC_URL': 'https://' + domain + '/', 'N8N_PROXY_HOPS': '1',
+    save_local({'N8N_PUBLIC_URL': 'https://' + domain + '/',
+                'N8N_EDITOR_URL': 'https://' + domain + '/', 'N8N_PROXY_HOPS': '1',
                 'N8N_SECURE_COOKIE': 'true'})
     print('Server HTTPS endpoint configured:', domain)

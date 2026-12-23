@@ -1,0 +1,41 @@
+{
+  "repository": "Zawh-cpu/test_avito_repo",
+  "issues": {
+    "bug": {
+      "number": 2,
+      "id": "7229009228",
+      "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/2"
+    },
+    "task": {
+      "number": 3,
+      "id": "7229009487",
+      "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/3"
+    },
+    "feature": {
+      "number": 4,
+      "id": "7229014675",
+      "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/4"
+    },
+    "unknown": {
+      "number": 5,
+      "id": "7229017426",
+      "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/5"
+    },
+    "autofix": {
+      "id": "7229079543",
+      "number": 6,
+      "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/6"
+    },
+    "autofix_rounding": {
+      "id": "7229281459",
+      "number": 8,
+      "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/8"
+    },
+    "dedup_task": {
+      "id": "7229322166",
+      "number": 10,
+      "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/10"
+    }
+  },
+  "report_end": "2026-12-23T21:53:00Z"
+}

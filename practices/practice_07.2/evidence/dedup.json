@@ -1,0 +1,21 @@
+{
+  "execution_id": "63",
+  "nodes": [
+    "GitHub Issues",
+    "Normalize Issue",
+    "Lookup Processed Issue",
+    "Decide Issue",
+    "New Issue?",
+    "Duplicate Issue Skipped",
+    "Autofix Requested?"
+  ],
+  "issue": {
+    "id": "7229322166",
+    "number": 10,
+    "url": "https://github.com/Zawh-cpu/test_avito_repo/issues/10"
+  },
+  "comment_ids_unchanged": [
+    8010441004
+  ],
+  "classifier_called": false
+}

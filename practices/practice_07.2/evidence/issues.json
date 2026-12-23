@@ -1,0 +1,131 @@
+{
+  "bug": {
+    "id": 7229009228,
+    "number": 2,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/2",
+    "title": "Bug: пустой список цен вызывает ZeroDivisionError",
+    "state": "open",
+    "created_at": "2026-12-23T21:44:32Z",
+    "closed_at": null,
+    "labels": [
+      "bug"
+    ],
+    "comments": [
+      {
+        "id": 8010003551,
+        "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/2#issuecomment-8010003551",
+        "body": "AI-классификация: **bug** (confidence 0.97). Обращение передано в соответствующую категорию.\n\n<!-- practice72:7229009228 -->"
+      }
+    ]
+  },
+  "task": {
+    "id": 7229009487,
+    "number": 3,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/3",
+    "title": "Вопрос: как настроить локальную цветовую тему?",
+    "state": "open",
+    "created_at": "2026-12-23T21:44:33Z",
+    "closed_at": null,
+    "labels": [
+      "task"
+    ],
+    "comments": [
+      {
+        "id": 8010005932,
+        "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/3#issuecomment-8010005932",
+        "body": "AI-классификация: **task** (confidence 0.95). Обращение передано в соответствующую категорию.\n\n<!-- practice72:7229009487 -->"
+      }
+    ]
+  },
+  "feature": {
+    "id": 7229014675,
+    "number": 4,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/4",
+    "title": "Feature request: добавить экспорт списка заказов в CSV",
+    "state": "open",
+    "created_at": "2026-12-23T21:44:47Z",
+    "closed_at": null,
+    "labels": [
+      "feature"
+    ],
+    "comments": [
+      {
+        "id": 8010009494,
+        "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/4#issuecomment-8010009494",
+        "body": "AI-классификация: **feature** (confidence 0.96). Обращение передано в соответствующую категорию.\n\n<!-- practice72:7229014675 -->"
+      }
+    ]
+  },
+  "unknown": {
+    "id": 7229017426,
+    "number": 5,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/5",
+    "title": "Иногда не работает",
+    "state": "open",
+    "created_at": "2026-12-23T21:44:53Z",
+    "closed_at": null,
+    "labels": [
+      "needs-triage"
+    ],
+    "comments": []
+  },
+  "autofix": {
+    "id": 7229079543,
+    "number": 6,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/6",
+    "title": "Bug: discounted_total adds the discount instead of subtracting it",
+    "state": "closed",
+    "created_at": "2026-12-23T21:47:39Z",
+    "closed_at": "2026-12-23T21:55:45Z",
+    "labels": [
+      "bug",
+      "ai-autofix"
+    ],
+    "comments": [
+      {
+        "id": 8010097898,
+        "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/6#issuecomment-8010097898",
+        "body": "AI-классификация: **bug** (confidence 0.98). Обращение передано в соответствующую категорию.\n\n<!-- practice72:7229079543 -->"
+      }
+    ]
+  },
+  "autofix_rounding": {
+    "id": 7229281459,
+    "number": 8,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/8",
+    "title": "Bug: discounted_total does not round monetary totals to two decimals",
+    "state": "closed",
+    "created_at": "2026-12-23T21:57:05Z",
+    "closed_at": "2026-12-23T21:57:26Z",
+    "labels": [
+      "bug",
+      "ai-autofix"
+    ],
+    "comments": [
+      {
+        "id": 8010383930,
+        "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/8#issuecomment-8010383930",
+        "body": "AI-классификация: **bug** (confidence 0.97). Обращение передано в соответствующую категорию.\n\n<!-- practice72:7229281459 -->"
+      }
+    ]
+  },
+  "dedup_task": {
+    "id": 7229322166,
+    "number": 10,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/10",
+    "title": "Task: пояснить команду запуска локального стенда",
+    "state": "open",
+    "created_at": "2026-12-23T21:59:02Z",
+    "closed_at": null,
+    "labels": [
+      "task"
+    ],
+    "comments": [
+      {
+        "id": 8010441004,
+        "html_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/10#issuecomment-8010441004",
+        "body": "AI-классификация: **task** (confidence 0.95). Обращение передано в соответствующую категорию.\n\n<!-- practice72:7229322166 -->"
+      }
+    ]
+  }
+}

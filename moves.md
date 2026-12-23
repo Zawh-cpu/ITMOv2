@@ -224,3 +224,186 @@ credentials с правами чтения PR и публикации review, д
   Сохранены 9 PNG: executions/ноды двух моделей, пропуск, восстановление и таблица.
 - Повторный provision сохранил один активный workflow и существующие данные.
   Финально n8n, runners и PostgreSQL здоровы; локальный туннель работает.
+
+## Практика 7.2 — план (2026-12-24)
+
+Цель: все девять критериев на 16 баллов и, по явному ответу пользователя,
+сверхрезультат на 10 баллов в тестовом репозитории. Astra запрещена.
+
+1. [x] Создать классификатор с Execute Workflow Trigger, Basic LLM Chain,
+   OpenAI Chat Model из allowlist и Structured Output Parser.
+2. [x] Создать обработчик issues.opened с Execute Workflow, Switch по типам,
+   needs-triage при confidence < 0.8, отсутствием комментариев для unknown
+   и дедупликацией через processed_issues.
+3. [x] Проверить реальные bug/task/feature/unknown Issues и повторную доставку.
+4. [x] Создать недельный сценарий: понедельник 09:00 Europe/Moscow,
+   четыре GitHub Search запроса (Issues created/closed, PR created/merged),
+   общий семидневный период, пагинация и проверка полноты.
+5. [x] Сгруппировать статистику по типу и автору; сохранить недельные снимки,
+   добавить явно отмеченную simulated прошлую неделю и вычислить Δ.
+6. [x] Basic LLM Chain формирует AI-аннотацию; Gmail node отправляет HTML.
+   OAuth и REPORT_EMAIL_TO подключены; execution 64 отправил отчёт,
+   execution 65 прочитал полученное письмо и подтвердил INBOX/совпадение HTML.
+7. [x] Сверхрезультат: отдельный воспроизводимый баг в тестовом репозитории,
+   генерация исправления моделью, проверка тестами в Docker, ветка и PR,
+   независимое AI-review, merge только при пройденных тестах и отсутствии
+   серьёзных замечаний; проверить исправление в основной ветке.
+8. [x] Подготовить воспроизводимый provision, JSON-экспорты всех workflow,
+   проверки, реальные Executions, скриншоты и SOLUTION.md.
+9. [x] Обновить журнал, keypoints.md и доказательства по фактическим результатам.
+
+Используется существующий стенд. Gmail в ChatGPT не даёт OAuth-доступа n8n;
+для Gmail node нужны отдельные credentials. Источники и критерии перечитаны.
+
+### Практика 7.2 — выполненные шаги
+
+- Развёрнуты Classifier `1Rif591H52zlDkng`, Issues `XdiabdsHsGN5YDqf`,
+  Weekly Report `5SAHXCWNajjAKl49`, Autofix `5YsDaOt3DD4TXNqr`.
+  7.1 осталась на том же стенде. Добавлены processed_issues, weekly_reports,
+  fixed_issues и воспроизводимый provision72.
+- В Classifier используются настоящие Execute Workflow Trigger, Basic LLM Chain,
+  OpenAI Chat Model и Structured Output Parser. Реальные Issues #2/#3/#4/#5
+  получили bug/task/feature/needs-triage соответственно; confidence
+  0.97/0.95/0.96/0.50. У unknown ноль комментариев.
+- `check_dedup.py` создал Issue #10 и повторно доставил его настоящий GitHub
+  webhook. Execution 63 не вызвал Classifier, ID единственного комментария
+  не изменился. Полное подтверждение — evidence/dedup.json.
+- Четыре Search API запроса и Group Statistics отработали на живом репозитории.
+  В execution 40 Compute Delta нашёл simulated прошлую неделю; Basic LLM Chain
+  сформировал аннотацию, Assemble Report — HTML с Δ и предупреждением simulated.
+- Manual Trigger не передаёт произвольный payload из run API. Для воспроизводимого
+  ручного периода добавлена настоящая Edit Fields node Manual Report Parameters;
+  P72_DEMO_REPORT_END влияет только на manual, production cron использует timestamp.
+- Добавлен Docker-сервис fix-checker: Python 3.13.11-alpine, read-only FS,
+  лимиты ресурсов, AST allowlist, короткоживущий процесс проверки. Без credentials
+  и host mounts. Корректная функция проходит 8 тестов, import отклоняется.
+- Первый autofix Issue #6 → PR #7: исправлена передача base64 через Code node;
+  для существующего PR реализовано безопасное возобновление без дубликата.
+  Два ложных замечания gpt-4o-mini реально заблокировали merge (34, 39).
+  Prompt уточнён на нерешённые проблемы after; review переведено на отдельный
+  вызов gpt-4.1-mini. Решение approved не подменялось. Execution 42 завершил PR.
+- Для проверки полного непрерывного пути создан второй учебный баг округления:
+  Issue #8 → PR #9. Execution 51 с нуля выполнил Generate Fix, тесты 8/8,
+  ветку/commit/PR, отдельное review (approved=true, findings=[]), merge в main
+  и повторные тесты 8/8. Issue автоматически закрыт. Доказательство autofix-result.json.
+- Восемь core-проверок прошли: allowlist, фильтры, граница confidence 0.8,
+  период через границу года, пагинация, разделение PR/Issues, Δ удалённых групп,
+  HTML-экранирование и отметка simulated. Для 7.2 добавлен Makefile/step72.
+- Частые повторные логины n8n упёрлись в штатный HTTP 429; после окончания
+  ограничения добавлено повторное использование законно полученной сессии
+  в приватном игнорируемом .n8n.session.json. Защита входа не отключалась.
+- В .env пока только GOOGLE_GMAIL_API_TOKEN формата Google API key, отсутствуют
+  GMAIL_CLIENT_ID/SECRET/REFRESH_TOKEN и REPORT_EMAIL_TO. API key не даёт
+  Gmail OAuth-доступ. Подготовлен GMAIL_SETUP.md, вопрос пользователю остаётся.
+  Отправка и полученное письмо не подтверждены. Cron не активирован до Gmail.
+- Экспорты всех четырёх workflow получены из n8n; credentials/sub-workflow IDs
+  заменены placeholders, staticData с webhook secrets не включены.
+- Подготовлены SOLUTION.md, GMAIL_SETUP.md, ключевые моменты защиты и 28 PNG
+  настоящего n8n. Preview явно подписан как недоставленный. В snapshots
+  processed_issues=7, weekly_reports=5 (включая пробные периоды), fixed_issues=2.
+- Сканирование всех файлов для Git: значений известных токенов, секретов,
+  паролей не найдено. .n8n.session.json и .practice72-state.json игнорируются.
+- Незавершён только Gmail-зависимый пункт 6: AI-аннотация/HTML/снимки/Δ уже
+  реализованы, но отправка и скриншот полученного письма ждут OAuth и REPORT_EMAIL_TO.
+  Существующие ошибки Gmail Setup Required намеренно сохранены как честный статус.
+- Финальный backup включает пять workflow и состояние обеих практик. Dump
+  восстановлен в отдельную проверочную БД, после проверки она удалена.
+  После перезапуска сохранились все три таблицы 7.2 и исходные записи 7.1.
+  Таблица reviewed_prs теперь содержит ещё и автоматическое review PR #7
+  существующим ассистентом 7.1 — это ожидаемое добавление, не потеря старых данных.
+  Подтверждение: evidence/persistence.json.
+
+### Практика 7.2 — подключение Gmail напрямую через n8n
+
+- Пользователь выбрал автоматическое получение refresh token через n8n.
+  Client ID и Secret пока отсутствуют; Google API key не используется как OAuth.
+- Подготовлена нативная credential Practice 7.2 Gmail (qxmLwIsshOulfuJ8),
+  с минимальными для отправки/проверки scope gmail.send и gmail.readonly.
+  Это неподключённая форма, а не утверждение о полученном доступе.
+- Добавлен `make gmail` / scripts/setup_gmail.py: создаёт форму, при наличии
+  заполняет Client ID/Secret из .env и показывает ссылку и callback без секретов.
+- Разделены адрес редактора N8N_EDITOR_URL и публичный адрес webhook:
+  локальный OAuth callback — http://localhost:5678/rest/oauth2-credential/callback,
+  GitHub сохраняет прежний публичный URL. Для server оба URL на HTTPS-домене.
+- Provision не считает пустую OAuth-форму подключением; без реального Google
+  consent Gmail node и недельный cron остаются выключенными.
+- После Sign in with Google callback n8n сам получает/сохраняет refresh token.
+  Копировать его в .env пользователю не потребуется. Инструкция обновлена.
+
+### Gmail — OAuth client добавлен пользователем
+
+- В .env появились GOOGLE_OAUTH_CLIENT_ID и GOOGLE_OAUTH_CLIENT_SECRET.
+  Добавлены алиасы на GMAIL_CLIENT_ID/GMAIL_CLIENT_SECRET без изменения
+  пользовательского .env и без вывода значений секретов.
+- setup_gmail.py перенёс параметры в существующую credential Practice 7.2 Gmail.
+  Состояние OAuth ещё disconnected: требуется одноразовый Sign in with Google
+  в браузере пользователя. REPORT_EMAIL_TO пока отсутствует.
+
+### Смена локального входа n8n по просьбе пользователя
+
+- Пользователь попросил более простой admin/123. Проверена штатная политика
+  установленного n8n: логин является email, пароль минимум 8 символов,
+  содержит цифру и заглавную букву. Ограничения не отключались.
+- Через официальные change-email и me/password API изменены данные владельца.
+  Новые значения сохранены только в приватном infrastructure/.env.local;
+  пароль в Git-документацию не записан.
+- Выполнен вход новым независимым клиентом: сохранены прежний owner ID,
+  роль владельца и доступ к проектам. Приватный cookie jar обновлён.
+
+### 2026-12-24 — Gmail подключён, отчёт получен
+
+- Пользователь завершил Sign in with Google. Через API проверено подключение
+  существующей Gmail credential и наличие REPORT_EMAIL_TO; секреты не выводились.
+- Provision сохранил подключённую credential, включил Gmail node и активировал
+  Weekly Report: каждый понедельник 09:00 Europe/Moscow. Остальные workflows
+  и существующие Data Tables сохранены.
+- Ручной execution 64 прошёл четыре GitHub-запроса, группировку, Δ к явно
+  simulated прошлой неделе, AI-аннотацию, отправку и Mark Report Sent.
+  В weekly_reports записаны sent_at и Gmail message ID 1a2a51f4e7935a7a.
+  Период демонстрации остался фиксированным; cron использует своё время.
+- Добавлен verify_gmail.py и дополнительный неактивный ручной workflow
+  Gmail Receipt Verification. Execution 65 прочитал только точный ID отчёта
+  штатной Gmail Get node: INBOX присутствует, HTML полностью совпадает с отчётом.
+  gmail-delivery.json хранит IDs, время и SHA-256, gmail-received.html — полученное
+  содержимое. OAuth-токены остаются в n8n, не извлекаются и не записываются в Git.
+- Обновлены JSON-экспорты, evidence, SOLUTION.md и keypoints.md. Скриншот
+  gmail-received.png показывает HTML из Gmail API с явной подписью источника;
+  для требования именно интерфейса Gmail нужен дополнительный ручной снимок.
+  Предыдущие ошибки без Gmail сохранены как история разработки.
+- Capture теперь умеет обновлять только отчёт (--reports-only), а collect выбирает
+  последний успешный отчёт и актуализирует statistics.json. В API учтён пустой
+  flatted-массив, который n8n возвращает, пока execution ещё выполняется.
+- Astra не запускалась: аннотация сформирована разрешённой gpt-4.1-mini,
+  проверка Gmail модель не использует.
+- Создан свежий приватный backup infrastructure/backups/20261223T230038Z
+  с текущей БД, n8n volume, ключом шифрования и настройками обеих практик.
+  После перезапуска Gmail остался connected, четыре workflow 7.2 и workflow 7.1
+  активны, sent_at/message_id сохранены. Проверка — evidence/gmail-persistence.json.
+  Сервисы поднялись; сканирование Git-файлов не обнаружило значений секретов.
+
+### 2026-12-24 — скриншот полученного письма в Gmail
+
+- Пользователь предоставил скриншот отчёта в интерфейсе Gmail. Найден исходный
+  файл Screenshot From 2026-12-24 02-04-38.png; визуально подтверждено совпадение
+  с вложением пользователя. Скопирован без изменений в
+  practices/practice_07.2/evidence/screenshots/gmail-inbox.png.
+- На снимке видны тема «GitHub: недельный отчёт 2026-12-23», метка «Входящие»,
+  период демонстрации, таблицы с Δ, отметка simulated и AI-комментарий недели.
+  Это дополняет API-доказательства executions 64/65 и закрывает оформление
+  скриншота полученного письма для сдачи.
+- Обновлены ссылки в SOLUTION.md, evidence/README.md и keypoints.md; указание
+  сделать дополнительный ручной снимок заменено ссылкой на предоставленный.
+  Проверено побайтовое совпадение копии с исходным изображением.
+
+### 2026-12-24 — итоговая сверка требований 7.2
+
+- Повторно сверены девять оцениваемых критериев и сверхрезультат с README задания.
+  Gmail execution 64 и чтение 65 успешны; cron активен, снимки real/simulated
+  сохранены, пользовательский скриншот Gmail включён в доказательства.
+- Через живые n8n/GitHub API подтверждены успешный webhook execution 47 и полный
+  autofix execution 51: генерация, ветка, commit, PR, review, merge, тесты в main.
+  PR #9 merged, Issue #8 closed, файл основной ветки совпадает с проверенным
+  исправлением. Основная ветка репозитория — main. Новые модельные вызовы не делались.
+- Область дополнительного сценария остаётся учебной: support_demo/pricing.py,
+  Issue владельца с ai-autofix. Реальный запуск приветствия нового внешнего автора
+  не заявляется; он не входит в девять оцениваемых критериев домашней работы.

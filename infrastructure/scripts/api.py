@@ -4,7 +4,7 @@ import json
 import urllib.error
 import urllib.request
 
-from config import config, admin_url
+from config import config, admin_url, INFRA
 
 
 class ApiError(RuntimeError):
@@ -51,9 +51,31 @@ class Client:
 def n8n_client():
     cfg = config()
     client = Client(admin_url(cfg))
+    # Reuse an authenticated local session instead of repeatedly hitting login
+    # rate limits. This cookie jar is private and ignored by Git.
+    session_path = INFRA / '.n8n.session.json'
+    jar = http.cookiejar.LWPCookieJar(str(session_path))
+    if session_path.exists():
+        try:
+            jar.load(ignore_discard=True, ignore_expires=False)
+        except (OSError, http.cookiejar.LoadError):
+            pass
+    client.cookies = jar
+    client.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    if list(jar):
+        try:
+            client.get('/rest/projects/personal')
+            return client
+        except ApiError as error:
+            if error.status not in (401,403):
+                raise
     client.post('/rest/login', {
         'emailOrLdapLoginId': cfg['N8N_OWNER_EMAIL'], 'password': cfg['N8N_OWNER_PASSWORD'],
     })
+    from config import write_private
+    write_private(session_path, '')
+    jar.save(ignore_discard=True, ignore_expires=False)
+    session_path.chmod(0o600)
     return client
 
 
@@ -62,6 +84,9 @@ def execution_data(value):
     if not isinstance(value, str):
         return value
     entries = json.loads(value)
+    # Running executions can return the empty flatted array before data is saved.
+    if not entries:
+        return {}
     cache = {}
 
     def resolve(index):

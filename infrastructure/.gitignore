@@ -1,4 +1,5 @@
 .env.local
 .state.json
+.practice72-state.json
 backups/
 *.session.json

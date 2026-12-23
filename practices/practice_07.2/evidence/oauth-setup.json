@@ -1,0 +1,7 @@
+{
+  "credential_id": "qxmLwIsshOulfuJ8",
+  "project_id": "IHEmGcDbwVh54oFY",
+  "credential_url": "http://localhost:5678/projects/IHEmGcDbwVh54oFY/credentials/qxmLwIsshOulfuJ8",
+  "callback_url": "http://localhost:5678/rest/oauth2-credential/callback",
+  "connected": true
+}

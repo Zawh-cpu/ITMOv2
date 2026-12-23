@@ -1,0 +1,105 @@
+{
+  "execution_id": "64",
+  "period_start": "2026-12-16T21:53:00.000Z",
+  "period_end": "2026-12-23T21:53:00.000Z",
+  "stats": {
+    "totals": {
+      "issues_created": 5,
+      "issues_closed": 0,
+      "prs_created": 2,
+      "prs_merged": 0
+    },
+    "by_type": {
+      "bug": {
+        "issues_created": 2,
+        "issues_closed": 0,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "unknown": {
+        "issues_created": 1,
+        "issues_closed": 0,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "feature": {
+        "issues_created": 1,
+        "issues_closed": 0,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "task": {
+        "issues_created": 1,
+        "issues_closed": 0,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "pull_request": {
+        "issues_created": 0,
+        "issues_closed": 0,
+        "prs_created": 2,
+        "prs_merged": 0
+      }
+    },
+    "by_author": {
+      "Zawh-cpu": {
+        "issues_created": 5,
+        "issues_closed": 0,
+        "prs_created": 2,
+        "prs_merged": 0
+      }
+    }
+  },
+  "delta": {
+    "available": true,
+    "previous_source": "simulated",
+    "totals": {
+      "issues_created": 3,
+      "issues_closed": -1,
+      "prs_created": 1,
+      "prs_merged": 0
+    },
+    "by_type": {
+      "bug": {
+        "issues_created": 1,
+        "issues_closed": -1,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "unknown": {
+        "issues_created": 1,
+        "issues_closed": 0,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "feature": {
+        "issues_created": 1,
+        "issues_closed": 0,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "task": {
+        "issues_created": 0,
+        "issues_closed": 0,
+        "prs_created": 0,
+        "prs_merged": 0
+      },
+      "pull_request": {
+        "issues_created": 0,
+        "issues_closed": 0,
+        "prs_created": 1,
+        "prs_merged": 0
+      }
+    },
+    "by_author": {
+      "Zawh-cpu": {
+        "issues_created": 3,
+        "issues_closed": -1,
+        "prs_created": 1,
+        "prs_merged": 0
+      }
+    }
+  },
+  "gmail_sent": true,
+  "gmail_delivered": true
+}

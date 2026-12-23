@@ -1,0 +1,13 @@
+{
+  "dump_restored_in_separate_database": true,
+  "workflow_count": 5,
+  "execution_count": 63,
+  "credential_count": 3,
+  "table_rows_after_restart": {
+    "processed_issues": 7,
+    "weekly_reports": 5,
+    "fixed_issues": 2
+  },
+  "practice71_active_and_original_records_preserved": true,
+  "practice71_reviewed_pr_rows": 3
+}

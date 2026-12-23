@@ -1,0 +1,291 @@
+{
+  "repository": "Zawh-cpu/test_avito_repo",
+  "pull_requests": [
+    {
+      "number": 7,
+      "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+      "merged": true,
+      "merged_at": "2026-12-23T21:55:44Z",
+      "merge_commit_sha": "c93063ef55a584dd69ef4d976a317a5ab89911c2",
+      "body": "Closes #6\n\nИсправлена арифметика: вместо сложения скидки используется вычитание, чтобы корректно вычислять итоговую сумму с учётом скидки.\n\nDeterministic tests: 8/8. Independent AI review follows before merge.",
+      "reviews": [
+        {
+          "id": 6487471354,
+          "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7#pullrequestreview-6487471354",
+          "body": "Independent AI review (gpt-4o-mini): {\"approved\":false,\"serious_findings\":[\"The arithmetic operation in the 'after' code is correct, but the 'before' code incorrectly adds the discount instead of subtracting it. This was fixed in the 'after' code.\"]}\nDeterministic tests: 8/8. Merge requires approved=true and zero serious findings.",
+          "commit_id": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+          "state": "COMMENTED"
+        },
+        {
+          "id": 6487472576,
+          "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7#pullrequestreview-6487472576",
+          "body": "## AI code review\n\nМодель: **gpt-4.1-mini**\nCommit: `e0164a781e970be37aea1e0dc852d4d3d450a0c2`\nПроверено текстовых блоков: **1**. Результаты — в комментариях к строкам.\n\n<!-- practice71:6013161475:main -->\n<!-- practice71-meta:{\"model\":\"gpt-4.1-mini\",\"head_sha\":\"e0164a781e970be37aea1e0dc852d4d3d450a0c2\",\"total_hunks\":1,\"comment_count\":1,\"source\":\"pull_request.opened\",\"tokens\":319} -->",
+          "commit_id": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+          "state": "COMMENTED"
+        },
+        {
+          "id": 6487500396,
+          "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7#pullrequestreview-6487500396",
+          "body": "Independent AI review (gpt-4o-mini): {\"approved\":false,\"serious_findings\":[\"The function still allows negative subtotal values to be passed, which should raise a ValueError according to the contract.\"]}\nDeterministic tests: 8/8. Merge requires approved=true and zero serious findings.",
+          "commit_id": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+          "state": "COMMENTED"
+        },
+        {
+          "id": 6487526395,
+          "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7#pullrequestreview-6487526395",
+          "body": "Independent AI review (gpt-4.1-mini): {\"approved\":true,\"serious_findings\":[]}\nDeterministic tests: 8/8. Merge requires approved=true and zero serious findings.",
+          "commit_id": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+          "state": "COMMENTED"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/9",
+      "merged": true,
+      "merged_at": "2026-12-23T21:57:25Z",
+      "merge_commit_sha": "622e3c822507ce49cec15f029f14c15eb43093e5",
+      "body": "Closes #8\n\nДобавлено округление результата с помощью round(..., 2) для корректного возврата итоговой суммы с двумя десятичными знаками, как требует контракт.\n\nDeterministic tests: 8/8. Independent AI review follows before merge.",
+      "reviews": [
+        {
+          "id": 6487543654,
+          "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/9#pullrequestreview-6487543654",
+          "body": "Independent AI review (gpt-4.1-mini): {\"approved\":true,\"serious_findings\":[]}\nDeterministic tests: 8/8. Merge requires approved=true and zero serious findings.",
+          "commit_id": "ac73c5395f931a8a7443530d9b67e2a3ad39ee06",
+          "state": "COMMENTED"
+        }
+      ]
+    }
+  ],
+  "main_source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 - discount), 2)\n",
+  "clean_execution_id": "51",
+  "clean_execution_nodes": [
+    "Sub-workflow Input",
+    "Validate Autofix Scope",
+    "Lookup Fixed Issue",
+    "Decide Autofix",
+    "Fix Required?",
+    "Read Managed File",
+    "Decode Managed File",
+    "Find Existing Fix PR",
+    "Existing Fix PR",
+    "Resume Fix PR?",
+    "Tests Before Fix",
+    "Require Reproduced Bug",
+    "Generate Fix Model",
+    "Generate Fix Parser",
+    "Generate Fix",
+    "Proposed Fix",
+    "Tests After Fix",
+    "Require Passing Tests",
+    "Read Main Ref",
+    "Prepare Fix Branch",
+    "Create Fix Branch",
+    "Verify Fix Branch Ref",
+    "Guard Branch Base",
+    "Commit Fixed File",
+    "Create Fix PR",
+    "Review Fix Context",
+    "Final Review Context",
+    "Independent AI Review Model",
+    "Independent AI Review Parser",
+    "Independent AI Review",
+    "AI Review Decision",
+    "Publish Fix Review",
+    "Review Approved?",
+    "Merge Fix PR",
+    "Require Confirmed Merge",
+    "Read Fixed Main File",
+    "Decode Main Verification",
+    "Verify Main Tests",
+    "Fixed Issue Record",
+    "Save Fixed Issue"
+  ],
+  "Tests Before Fix": {
+    "passed": false,
+    "checks": [
+      {
+        "subtotal": 100,
+        "discount": 0,
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 0.2,
+        "expected": 80,
+        "actual": 80,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 1,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "subtotal": 0,
+        "discount": 0.3,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "subtotal": 49.99,
+        "discount": 0.1,
+        "expected": 44.99,
+        "actual": 44.991,
+        "passed": false
+      },
+      {
+        "subtotal": 100,
+        "discount": -0.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 1.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      },
+      {
+        "subtotal": -1,
+        "discount": 0.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      }
+    ]
+  },
+  "Tests After Fix": {
+    "passed": true,
+    "checks": [
+      {
+        "subtotal": 100,
+        "discount": 0,
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 0.2,
+        "expected": 80,
+        "actual": 80,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 1,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "subtotal": 0,
+        "discount": 0.3,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "subtotal": 49.99,
+        "discount": 0.1,
+        "expected": 44.99,
+        "actual": 44.99,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": -0.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 1.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      },
+      {
+        "subtotal": -1,
+        "discount": 0.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      }
+    ]
+  },
+  "AI Review Decision": {
+    "approved": true,
+    "serious_findings": []
+  },
+  "Verify Main Tests": {
+    "passed": true,
+    "checks": [
+      {
+        "subtotal": 100,
+        "discount": 0,
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 0.2,
+        "expected": 80,
+        "actual": 80,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 1,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "subtotal": 0,
+        "discount": 0.3,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "subtotal": 49.99,
+        "discount": 0.1,
+        "expected": 44.99,
+        "actual": 44.99,
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": -0.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      },
+      {
+        "subtotal": 100,
+        "discount": 1.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      },
+      {
+        "subtotal": -1,
+        "discount": 0.1,
+        "expected": "ValueError",
+        "actual": "ValueError",
+        "passed": true
+      }
+    ]
+  }
+}

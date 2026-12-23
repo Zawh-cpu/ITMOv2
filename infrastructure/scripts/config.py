@@ -29,6 +29,15 @@ def load_env(path):
 
 def config():
     values = {**load_env(ROOT / '.env'), **load_env(INFRA / '.env.local')}
+    # Accept Google OAuth names used in the user's .env as Gmail aliases.
+    # Canonical Gmail settings take precedence when both names are configured.
+    for canonical, alias in (
+        ('GMAIL_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_ID'),
+        ('GMAIL_CLIENT_SECRET', 'GOOGLE_OAUTH_CLIENT_SECRET'),
+        ('GMAIL_REFRESH_TOKEN', 'GOOGLE_OAUTH_REFRESH_TOKEN'),
+    ):
+        if not values.get(canonical) and values.get(alias):
+            values[canonical] = values[alias]
     for key in ('OPENAI_API_TOKEN', 'GITHUB_REPOSITORY_LINK', 'GITHUB_REPOSITORY_TOKEN'):
         if not values.get(key):
             raise ValueError(f'{key} is missing from .env')

@@ -39,7 +39,7 @@ services:
       N8N_TEMPLATES_ENABLED: 'false'
       N8N_SECURE_COOKIE: ${N8N_SECURE_COOKIE:-false}
       N8N_WEBHOOK_URL: ${N8N_PUBLIC_URL:-http://localhost:5678/}
-      N8N_EDITOR_BASE_URL: ${N8N_PUBLIC_URL:-http://localhost:5678/}
+      N8N_EDITOR_BASE_URL: ${N8N_EDITOR_URL:-${N8N_PUBLIC_URL:-http://localhost:5678/}}
       N8N_PROXY_HOPS: ${N8N_PROXY_HOPS:-0}
       N8N_BLOCK_ENV_ACCESS_IN_NODE: 'true'
       EXECUTIONS_DATA_SAVE_ON_SUCCESS: all
@@ -71,6 +71,23 @@ services:
     depends_on:
       n8n:
         condition: service_healthy
+    restart: unless-stopped
+  fix-checker:
+    build: ./fix-checker
+    image: itmo-review-fix-checker:1
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 32
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
     restart: unless-stopped
   caddy:
     image: caddy:2.11.9-alpine

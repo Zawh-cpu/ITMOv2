@@ -1,0 +1,4285 @@
+[
+  {
+    "id": "63",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:59:18.100Z",
+    "stoppedAt": "2026-12-23T21:59:18.229Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Duplicate Issue Skipped",
+      "Autofix Requested?"
+    ],
+    "last_node": "Autofix Requested?",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229322166",
+        "issue_number": 10,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Task: пояснить команду запуска локального стенда",
+        "body": "Обычный вопрос по документации: какой командой запустить n8n локально? Эта задача проверяет дедупликацию повторной доставки webhook.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "10e6997e-ff1c-11f1-9262-c4525e6880d5"
+      }
+    ],
+    "Duplicate Issue Skipped": [
+      {
+        "issue_id": "7229322166",
+        "issue_number": 10,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Task: пояснить команду запуска локального стенда",
+        "body": "Обычный вопрос по документации: какой командой запустить n8n локально? Эта задача проверяет дедупликацию повторной доставки webhook.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "10e6997e-ff1c-11f1-9262-c4525e6880d5",
+        "status": "skipped",
+        "reason": "Issue already processed; no classifier or duplicate comment",
+        "route": "task"
+      }
+    ]
+  },
+  {
+    "id": "61",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:59:14.597Z",
+    "stoppedAt": "2026-12-23T21:59:14.642Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "59",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:59:04.496Z",
+    "stoppedAt": "2026-12-23T21:59:14.571Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Execute Classifier",
+      "Route Classification",
+      "Switch Issue Type",
+      "Label task",
+      "Needs Comment?",
+      "List Issue Comments",
+      "Prepare Reply",
+      "Reply Missing?",
+      "Publish Issue Reply",
+      "Comment Record",
+      "Processed Record",
+      "Save Processed Issue",
+      "Autofix Requested?"
+    ],
+    "last_node": "Autofix Requested?",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229322166",
+        "issue_number": 10,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Task: пояснить команду запуска локального стенда",
+        "body": "Обычный вопрос по документации: какой командой запустить n8n локально? Эта задача проверяет дедупликацию повторной доставки webhook.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "10e6997e-ff1c-11f1-9262-c4525e6880d5"
+      }
+    ],
+    "Route Classification": [
+      {
+        "issue_id": "7229322166",
+        "issue_number": 10,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Task: пояснить команду запуска локального стенда",
+        "body": "Обычный вопрос по документации: какой командой запустить n8n локально? Эта задача проверяет дедупликацию повторной доставки webhook.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "10e6997e-ff1c-11f1-9262-c4525e6880d5",
+        "type": "task",
+        "confidence": 0.95,
+        "route": "task",
+        "label": "task"
+      }
+    ],
+    "Save Processed Issue": [
+      {
+        "issue_id": "7229322166",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "issue_number": 10,
+        "author": "Zawh-cpu",
+        "type": "task",
+        "confidence": 0.95,
+        "label": "task",
+        "processed_at": "2026-12-23T21:59:14.508Z",
+        "comment_id": "8010441004",
+        "execution_id": "59",
+        "id": 7,
+        "createdAt": "2026-12-23T21:59:14.552Z",
+        "updatedAt": "2026-12-23T21:59:14.552Z"
+      }
+    ]
+  },
+  {
+    "id": "58",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:59:03.804Z",
+    "stoppedAt": "2026-12-23T21:59:03.866Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "57",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:57:28.823Z",
+    "stoppedAt": "2026-12-23T21:57:28.870Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "56",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:57:28.752Z",
+    "stoppedAt": "2026-12-23T21:57:28.797Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "54",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:57:28.616Z",
+    "stoppedAt": "2026-12-23T21:57:28.658Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "50",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:57:27.785Z",
+    "stoppedAt": "2026-12-23T21:57:27.829Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "49",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:57:27.719Z",
+    "stoppedAt": "2026-12-23T21:57:27.762Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "47",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:57:07.697Z",
+    "stoppedAt": "2026-12-23T21:57:27.695Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Execute Classifier",
+      "Route Classification",
+      "Switch Issue Type",
+      "Label bug",
+      "Needs Comment?",
+      "List Issue Comments",
+      "Prepare Reply",
+      "Reply Missing?",
+      "Publish Issue Reply",
+      "Comment Record",
+      "Processed Record",
+      "Save Processed Issue",
+      "Autofix Requested?",
+      "Autofix Context",
+      "Execute Autofix"
+    ],
+    "last_node": "Execute Autofix",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229281459",
+        "issue_number": 8,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total does not round monetary totals to two decimals",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(49.99, 0.1) returns 44.991. Expected: 44.99. Keep validation subtotal>=0 and 0<=discount<=1, raising ValueError for invalid inputs. Return round(subtotal*(1-discount),2). This second synthetic case verifies a complete uninterrupted fix → tests → PR → independent review → merge run.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "cb6e1e30-ff1b-11f1-9c1f-b502a7b7b8b8"
+      }
+    ],
+    "Route Classification": [
+      {
+        "issue_id": "7229281459",
+        "issue_number": 8,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total does not round monetary totals to two decimals",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(49.99, 0.1) returns 44.991. Expected: 44.99. Keep validation subtotal>=0 and 0<=discount<=1, raising ValueError for invalid inputs. Return round(subtotal*(1-discount),2). This second synthetic case verifies a complete uninterrupted fix → tests → PR → independent review → merge run.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "cb6e1e30-ff1b-11f1-9c1f-b502a7b7b8b8",
+        "type": "bug",
+        "confidence": 0.97,
+        "route": "bug",
+        "label": "bug"
+      }
+    ],
+    "Save Processed Issue": [
+      {
+        "issue_id": "7229281459",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "issue_number": 8,
+        "author": "Zawh-cpu",
+        "type": "bug",
+        "confidence": 0.97,
+        "label": "bug",
+        "processed_at": "2026-12-23T21:57:11.860Z",
+        "comment_id": "8010383930",
+        "execution_id": "47",
+        "id": 6,
+        "createdAt": "2026-12-23T21:57:11.911Z",
+        "updatedAt": "2026-12-23T21:57:11.911Z"
+      }
+    ]
+  },
+  {
+    "id": "46",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:57:06.747Z",
+    "stoppedAt": "2026-12-23T21:57:06.806Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "45",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:55:47.943Z",
+    "stoppedAt": "2026-12-23T21:55:47.994Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "44",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:55:47.382Z",
+    "stoppedAt": "2026-12-23T21:55:47.435Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "41",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:55:38.038Z",
+    "stoppedAt": "2026-12-23T21:55:46.594Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Duplicate Issue Skipped",
+      "Autofix Requested?",
+      "Autofix Context",
+      "Execute Autofix"
+    ],
+    "last_node": "Execute Autofix",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a"
+      }
+    ],
+    "Duplicate Issue Skipped": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a",
+        "status": "skipped",
+        "reason": "Issue already processed; no classifier or duplicate comment",
+        "route": "bug"
+      }
+    ]
+  },
+  {
+    "id": "38",
+    "status": "error",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:53:06.562Z",
+    "stoppedAt": "2026-12-23T21:53:12.597Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Duplicate Issue Skipped",
+      "Autofix Requested?",
+      "Autofix Context",
+      "Execute Autofix"
+    ],
+    "last_node": "Execute Autofix",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a"
+      }
+    ],
+    "Duplicate Issue Skipped": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a",
+        "status": "skipped",
+        "reason": "Issue already processed; no classifier or duplicate comment",
+        "route": "bug"
+      }
+    ],
+    "error": {
+      "message": "Serious review findings: merge blocked [line 123]",
+      "description": null
+    }
+  },
+  {
+    "id": "36",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:50:30.884Z",
+    "stoppedAt": "2026-12-23T21:50:30.932Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "33",
+    "status": "error",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:50:11.401Z",
+    "stoppedAt": "2026-12-23T21:50:24.917Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Duplicate Issue Skipped",
+      "Autofix Requested?",
+      "Autofix Context",
+      "Execute Autofix"
+    ],
+    "last_node": "Execute Autofix",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a"
+      }
+    ],
+    "Duplicate Issue Skipped": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a",
+        "status": "skipped",
+        "reason": "Issue already processed; no classifier or duplicate comment",
+        "route": "bug"
+      }
+    ],
+    "error": {
+      "message": "Serious review findings: merge blocked [line 123]",
+      "description": null
+    }
+  },
+  {
+    "id": "29",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:47:52.790Z",
+    "stoppedAt": "2026-12-23T21:47:52.841Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "28",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:47:52.700Z",
+    "stoppedAt": "2026-12-23T21:47:52.763Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "26",
+    "status": "error",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:47:41.836Z",
+    "stoppedAt": "2026-12-23T21:47:52.668Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Execute Classifier",
+      "Route Classification",
+      "Switch Issue Type",
+      "Label bug",
+      "Needs Comment?",
+      "List Issue Comments",
+      "Prepare Reply",
+      "Reply Missing?",
+      "Publish Issue Reply",
+      "Comment Record",
+      "Processed Record",
+      "Save Processed Issue",
+      "Autofix Requested?",
+      "Autofix Context",
+      "Execute Autofix"
+    ],
+    "last_node": "Execute Autofix",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a"
+      }
+    ],
+    "Route Classification": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a",
+        "type": "bug",
+        "confidence": 0.98,
+        "route": "bug",
+        "label": "bug"
+      }
+    ],
+    "Save Processed Issue": [
+      {
+        "issue_id": "7229079543",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "issue_number": 6,
+        "author": "Zawh-cpu",
+        "type": "bug",
+        "confidence": 0.98,
+        "label": "bug",
+        "processed_at": "2026-12-23T21:47:45.678Z",
+        "comment_id": "8010097898",
+        "execution_id": "26",
+        "id": 5,
+        "createdAt": "2026-12-23T21:47:45.748Z",
+        "updatedAt": "2026-12-23T21:47:45.748Z"
+      }
+    ],
+    "error": {
+      "message": "The value in the \"JSON Body\" field is not valid JSON",
+      "description": "\"undefined\" is not valid JSON"
+    }
+  },
+  {
+    "id": "25",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:47:40.602Z",
+    "stoppedAt": "2026-12-23T21:47:40.664Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "24",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:59.636Z",
+    "stoppedAt": "2026-12-23T21:44:59.685Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "22",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:56.413Z",
+    "stoppedAt": "2026-12-23T21:44:59.169Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Execute Classifier",
+      "Route Classification",
+      "Switch Issue Type",
+      "Label unknown",
+      "Needs Comment?",
+      "Unknown Without Comment",
+      "Processed Record",
+      "Save Processed Issue",
+      "Autofix Requested?"
+    ],
+    "last_node": "Autofix Requested?",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229017426",
+        "issue_number": 5,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Иногда не работает",
+        "body": "Что-то странное. Подробностей пока нет.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "16eb0e6a-ff1a-11f1-95b0-065d2f17a8b4"
+      }
+    ],
+    "Route Classification": [
+      {
+        "issue_id": "7229017426",
+        "issue_number": 5,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Иногда не работает",
+        "body": "Что-то странное. Подробностей пока нет.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "16eb0e6a-ff1a-11f1-95b0-065d2f17a8b4",
+        "type": "unknown",
+        "confidence": 0.5,
+        "route": "unknown",
+        "label": "needs-triage"
+      }
+    ],
+    "Save Processed Issue": [
+      {
+        "issue_id": "7229017426",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "issue_number": 5,
+        "author": "Zawh-cpu",
+        "type": "unknown",
+        "confidence": 0.5,
+        "label": "needs-triage",
+        "processed_at": "2026-12-23T21:44:59.096Z",
+        "comment_id": "",
+        "execution_id": "22",
+        "id": 4,
+        "createdAt": "2026-12-23T21:44:59.150Z",
+        "updatedAt": "2026-12-23T21:44:59.150Z"
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:54.827Z",
+    "stoppedAt": "2026-12-23T21:44:54.874Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "19",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:53.178Z",
+    "stoppedAt": "2026-12-23T21:44:53.225Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "16",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:48.796Z",
+    "stoppedAt": "2026-12-23T21:44:53.072Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Execute Classifier",
+      "Route Classification",
+      "Switch Issue Type",
+      "Label feature",
+      "Needs Comment?",
+      "List Issue Comments",
+      "Prepare Reply",
+      "Reply Missing?",
+      "Publish Issue Reply",
+      "Comment Record",
+      "Processed Record",
+      "Save Processed Issue",
+      "Autofix Requested?"
+    ],
+    "last_node": "Autofix Requested?",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229014675",
+        "issue_number": 4,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Feature request: добавить экспорт списка заказов в CSV",
+        "body": "Хочу новую кнопку «Экспорт CSV», чтобы скачать таблицу заказов для анализа. Сейчас такой возможности нет. Колонки: id, date, total.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "130eb6ac-ff1a-11f1-85a1-8426bfc63fff"
+      }
+    ],
+    "Route Classification": [
+      {
+        "issue_id": "7229014675",
+        "issue_number": 4,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Feature request: добавить экспорт списка заказов в CSV",
+        "body": "Хочу новую кнопку «Экспорт CSV», чтобы скачать таблицу заказов для анализа. Сейчас такой возможности нет. Колонки: id, date, total.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "130eb6ac-ff1a-11f1-85a1-8426bfc63fff",
+        "type": "feature",
+        "confidence": 0.96,
+        "route": "feature",
+        "label": "feature"
+      }
+    ],
+    "Save Processed Issue": [
+      {
+        "issue_id": "7229014675",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "issue_number": 4,
+        "author": "Zawh-cpu",
+        "type": "feature",
+        "confidence": 0.96,
+        "label": "feature",
+        "processed_at": "2026-12-23T21:44:53.006Z",
+        "comment_id": "8010009494",
+        "execution_id": "16",
+        "id": 3,
+        "createdAt": "2026-12-23T21:44:53.052Z",
+        "updatedAt": "2026-12-23T21:44:53.052Z"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:48.335Z",
+    "stoppedAt": "2026-12-23T21:44:48.403Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "14",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:47.152Z",
+    "stoppedAt": "2026-12-23T21:44:47.211Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "11",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:46.991Z",
+    "stoppedAt": "2026-12-23T21:44:47.031Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "9",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:42.739Z",
+    "stoppedAt": "2026-12-23T21:44:46.967Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Execute Classifier",
+      "Route Classification",
+      "Switch Issue Type",
+      "Label task",
+      "Needs Comment?",
+      "List Issue Comments",
+      "Prepare Reply",
+      "Reply Missing?",
+      "Publish Issue Reply",
+      "Comment Record",
+      "Processed Record",
+      "Save Processed Issue",
+      "Autofix Requested?"
+    ],
+    "last_node": "Autofix Requested?",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229009487",
+        "issue_number": 3,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Вопрос: как настроить локальную цветовую тему?",
+        "body": "Подскажите, какой параметр конфигурации отвечает за цветовую тему интерфейса. Это вопрос по существующим настройкам, без запроса новой возможности.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "0b2bf030-ff1a-11f1-8ed5-8b813d4d6d0d"
+      }
+    ],
+    "Route Classification": [
+      {
+        "issue_id": "7229009487",
+        "issue_number": 3,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Вопрос: как настроить локальную цветовую тему?",
+        "body": "Подскажите, какой параметр конфигурации отвечает за цветовую тему интерфейса. Это вопрос по существующим настройкам, без запроса новой возможности.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "0b2bf030-ff1a-11f1-8ed5-8b813d4d6d0d",
+        "type": "task",
+        "confidence": 0.95,
+        "route": "task",
+        "label": "task"
+      }
+    ],
+    "Save Processed Issue": [
+      {
+        "issue_id": "7229009487",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "issue_number": 3,
+        "author": "Zawh-cpu",
+        "type": "task",
+        "confidence": 0.95,
+        "label": "task",
+        "processed_at": "2026-12-23T21:44:46.904Z",
+        "comment_id": "8010005932",
+        "execution_id": "9",
+        "id": 2,
+        "createdAt": "2026-12-23T21:44:46.948Z",
+        "updatedAt": "2026-12-23T21:44:46.948Z"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:42.650Z",
+    "stoppedAt": "2026-12-23T21:44:42.712Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "7",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:36.410Z",
+    "stoppedAt": "2026-12-23T21:44:42.626Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue",
+      "Lookup Processed Issue",
+      "Decide Issue",
+      "New Issue?",
+      "Execute Classifier",
+      "Route Classification",
+      "Switch Issue Type",
+      "Label bug",
+      "Needs Comment?",
+      "List Issue Comments",
+      "Prepare Reply",
+      "Reply Missing?",
+      "Publish Issue Reply",
+      "Comment Record",
+      "Processed Record",
+      "Save Processed Issue",
+      "Autofix Requested?"
+    ],
+    "last_node": "Autofix Requested?",
+    "Normalize Issue": [
+      {
+        "issue_id": "7229009228",
+        "issue_number": 2,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: пустой список цен вызывает ZeroDivisionError",
+        "body": "Воспроизведение: вызвать mean_price([]). Фактически: ZeroDivisionError. Ожидается: вернуть 0, как для пустой корзины. Python 3.13, Linux. Это тест классификации practice 7.2.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "0aab5826-ff1a-11f1-9f04-bf4e72de7c46"
+      }
+    ],
+    "Route Classification": [
+      {
+        "issue_id": "7229009228",
+        "issue_number": 2,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: пустой список цен вызывает ZeroDivisionError",
+        "body": "Воспроизведение: вызвать mean_price([]). Фактически: ZeroDivisionError. Ожидается: вернуть 0, как для пустой корзины. Python 3.13, Linux. Это тест классификации practice 7.2.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": false,
+        "delivery_id": "0aab5826-ff1a-11f1-9f04-bf4e72de7c46",
+        "type": "bug",
+        "confidence": 0.97,
+        "route": "bug",
+        "label": "bug"
+      }
+    ],
+    "Save Processed Issue": [
+      {
+        "issue_id": "7229009228",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "issue_number": 2,
+        "author": "Zawh-cpu",
+        "type": "bug",
+        "confidence": 0.97,
+        "label": "bug",
+        "processed_at": "2026-12-23T21:44:42.556Z",
+        "comment_id": "8010003551",
+        "execution_id": "7",
+        "id": 1,
+        "createdAt": "2026-12-23T21:44:42.603Z",
+        "updatedAt": "2026-12-23T21:44:42.603Z"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:44:34.376Z",
+    "stoppedAt": "2026-12-23T21:44:36.373Z",
+    "workflow": "issues",
+    "nodes": [
+      "GitHub Issues",
+      "Normalize Issue"
+    ],
+    "last_node": "Normalize Issue",
+    "Normalize Issue": []
+  },
+  {
+    "id": "60",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:59:04.601Z",
+    "stoppedAt": "2026-12-23T21:59:05.990Z",
+    "workflow": "classifier",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Classifier Input",
+      "Classify Issue Model",
+      "Classify Issue Parser",
+      "Classify Issue",
+      "Classification Output"
+    ],
+    "last_node": "Classification Output",
+    "Classification Output": [
+      {
+        "type": "task",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "id": "48",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:57:07.845Z",
+    "stoppedAt": "2026-12-23T21:57:09.447Z",
+    "workflow": "classifier",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Classifier Input",
+      "Classify Issue Model",
+      "Classify Issue Parser",
+      "Classify Issue",
+      "Classification Output"
+    ],
+    "last_node": "Classification Output",
+    "Classification Output": [
+      {
+        "type": "bug",
+        "confidence": 0.97
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:47:41.982Z",
+    "stoppedAt": "2026-12-23T21:47:43.210Z",
+    "workflow": "classifier",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Classifier Input",
+      "Classify Issue Model",
+      "Classify Issue Parser",
+      "Classify Issue",
+      "Classification Output"
+    ],
+    "last_node": "Classification Output",
+    "Classification Output": [
+      {
+        "type": "bug",
+        "confidence": 0.98
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:44:56.558Z",
+    "stoppedAt": "2026-12-23T21:44:58.038Z",
+    "workflow": "classifier",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Classifier Input",
+      "Classify Issue Model",
+      "Classify Issue Parser",
+      "Classify Issue",
+      "Classification Output"
+    ],
+    "last_node": "Classification Output",
+    "Classification Output": [
+      {
+        "type": "unknown",
+        "confidence": 0.5
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:44:48.969Z",
+    "stoppedAt": "2026-12-23T21:44:50.429Z",
+    "workflow": "classifier",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Classifier Input",
+      "Classify Issue Model",
+      "Classify Issue Parser",
+      "Classify Issue",
+      "Classification Output"
+    ],
+    "last_node": "Classification Output",
+    "Classification Output": [
+      {
+        "type": "feature",
+        "confidence": 0.96
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:44:42.928Z",
+    "stoppedAt": "2026-12-23T21:44:44.600Z",
+    "workflow": "classifier",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Classifier Input",
+      "Classify Issue Model",
+      "Classify Issue Parser",
+      "Classify Issue",
+      "Classification Output"
+    ],
+    "last_node": "Classification Output",
+    "Classification Output": [
+      {
+        "type": "task",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:44:36.571Z",
+    "stoppedAt": "2026-12-23T21:44:40.138Z",
+    "workflow": "classifier",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Classifier Input",
+      "Classify Issue Model",
+      "Classify Issue Parser",
+      "Classify Issue",
+      "Classification Output"
+    ],
+    "last_node": "Classification Output",
+    "Classification Output": [
+      {
+        "type": "bug",
+        "confidence": 0.97
+      }
+    ]
+  },
+  {
+    "id": "64",
+    "status": "success",
+    "mode": "manual",
+    "startedAt": "2026-12-23T22:56:52.377Z",
+    "stoppedAt": "2026-12-23T22:57:02.481Z",
+    "workflow": "weekly",
+    "nodes": [
+      "Manual Report",
+      "Manual Report Parameters",
+      "Report Period",
+      "Query issues_created",
+      "Search issues_created",
+      "Collect issues_created",
+      "Query issues_closed",
+      "Search issues_closed",
+      "Collect issues_closed",
+      "Query prs_created",
+      "Search prs_created",
+      "Collect prs_created",
+      "Query prs_merged",
+      "Search prs_merged",
+      "Collect prs_merged",
+      "Group Statistics",
+      "Previous Week",
+      "Compute Delta",
+      "Weekly AI Annotation Model",
+      "Weekly AI Annotation",
+      "Assemble Report",
+      "Weekly Snapshot",
+      "Save Weekly Snapshot",
+      "Gmail Configured?",
+      "Send Gmail Report",
+      "Delivered Record",
+      "Mark Report Sent"
+    ],
+    "last_node": "Mark Report Sent",
+    "Report Period": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z"
+      }
+    ],
+    "Group Statistics": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        }
+      }
+    ],
+    "Compute Delta": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": true,
+          "previous_source": "simulated",
+          "totals": {
+            "issues_created": 3,
+            "issues_closed": -1,
+            "prs_created": 1,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 1,
+              "issues_closed": -1,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 3,
+              "issues_closed": -1,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          }
+        }
+      }
+    ],
+    "Assemble Report": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": true,
+          "previous_source": "simulated",
+          "totals": {
+            "issues_created": 3,
+            "issues_closed": -1,
+            "prs_created": 1,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 1,
+              "issues_closed": -1,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 3,
+              "issues_closed": -1,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          }
+        },
+        "annotation": "За неделю с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo создано 5 новых issues и 2 PR, при этом ни один issue не закрыт, и ни один PR не слит. По сравнению с учебной предыдущей неделей количество созданных issues выросло на 3, закрытых стало меньше на 1, а созданных PR стало больше на 1. Среди типов issues больше всего багов — 2, а также по одному issue с типами unknown, feature и task. Все активности принадлежат автору Zawh-cpu.",
+        "html": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\"><h1>Еженедельная статистика GitHub</h1><p>Zawh-cpu/test_avito_repo</p><p>2026-12-16T21:53:00.000Z ≤ событие &lt; 2026-12-23T21:53:00.000Z</p><p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p><h2>Итого</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>total</th><td>5 (Δ +3)</td><td>0 (Δ -1)</td><td>2 (Δ +1)</td><td>0 (Δ 0)</td></tr></table><h2>По типам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>bug</th><td>2 (Δ +1)</td><td>0 (Δ -1)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr><tr><th>feature</th><td>1 (Δ +1)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr><tr><th>pull_request</th><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>2 (Δ +1)</td><td>0 (Δ 0)</td></tr><tr><th>task</th><td>1 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr><tr><th>unknown</th><td>1 (Δ +1)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr></table><h2>По авторам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>Zawh-cpu</th><td>5 (Δ +3)</td><td>0 (Δ -1)</td><td>2 (Δ +1)</td><td>0 (Δ 0)</td></tr></table><h2>AI-комментарий недели</h2><p>За неделю с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo создано 5 новых issues и 2 PR, при этом ни один issue не закрыт, и ни один PR не слит. По сравнению с учебной предыдущей неделей количество созданных issues выросло на 3, закрытых стало меньше на 1, а созданных PR стало больше на 1. Среди типов issues больше всего багов — 2, а также по одному issue с типами unknown, feature и task. Все активности принадлежат автору Zawh-cpu.</p></body></html>",
+        "subject": "GitHub: недельный отчёт 2026-12-23"
+      }
+    ],
+    "Send Gmail Report": [
+      {
+        "id": "1a2a51f4e7935a7a",
+        "threadId": "1a2a51f4e7935a7a",
+        "labelIds": [
+          "UNREAD",
+          "SENT",
+          "INBOX"
+        ]
+      }
+    ],
+    "Mark Report Sent": [
+      {
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "stats_json": "{\"totals\":{\"issues_created\":5,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0},\"by_type\":{\"bug\":{\"issues_created\":2,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"unknown\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"feature\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"task\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"pull_request\":{\"issues_created\":0,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0}},\"by_author\":{\"Zawh-cpu\":{\"issues_created\":5,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0}}}",
+        "source": "real",
+        "annotation": "За неделю с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo создано 5 новых issues и 2 PR, при этом ни один issue не закрыт, и ни один PR не слит. По сравнению с учебной предыдущей неделей количество созданных issues выросло на 3, закрытых стало меньше на 1, а созданных PR стало больше на 1. Среди типов issues больше всего багов — 2, а также по одному issue с типами unknown, feature и task. Все активности принадлежат автору Zawh-cpu.",
+        "sent_at": "2026-12-23T22:57:02.419Z",
+        "message_id": "1a2a51f4e7935a7a",
+        "execution_id": "64",
+        "id": 5,
+        "createdAt": "2026-12-23T21:55:35.226Z",
+        "updatedAt": "2026-12-23T22:57:02.466Z"
+      }
+    ]
+  },
+  {
+    "id": "40",
+    "status": "error",
+    "mode": "manual",
+    "startedAt": "2026-12-23T21:55:29.094Z",
+    "stoppedAt": "2026-12-23T21:55:35.284Z",
+    "workflow": "weekly",
+    "nodes": [
+      "Manual Report",
+      "Manual Report Parameters",
+      "Report Period",
+      "Query issues_created",
+      "Search issues_created",
+      "Collect issues_created",
+      "Query issues_closed",
+      "Search issues_closed",
+      "Collect issues_closed",
+      "Query prs_created",
+      "Search prs_created",
+      "Collect prs_created",
+      "Query prs_merged",
+      "Search prs_merged",
+      "Collect prs_merged",
+      "Group Statistics",
+      "Previous Week",
+      "Compute Delta",
+      "Weekly AI Annotation Model",
+      "Weekly AI Annotation",
+      "Assemble Report",
+      "Weekly Snapshot",
+      "Save Weekly Snapshot",
+      "Gmail Configured?",
+      "Gmail Setup Required"
+    ],
+    "last_node": "Gmail Setup Required",
+    "Report Period": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z"
+      }
+    ],
+    "Group Statistics": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        }
+      }
+    ],
+    "Compute Delta": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": true,
+          "previous_source": "simulated",
+          "totals": {
+            "issues_created": 3,
+            "issues_closed": -1,
+            "prs_created": 1,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 1,
+              "issues_closed": -1,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 3,
+              "issues_closed": -1,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          }
+        }
+      }
+    ],
+    "Assemble Report": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:53:00.000Z",
+        "period_end": "2026-12-23T21:53:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": true,
+          "previous_source": "simulated",
+          "totals": {
+            "issues_created": 3,
+            "issues_closed": -1,
+            "prs_created": 1,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 1,
+              "issues_closed": -1,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 3,
+              "issues_closed": -1,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          }
+        },
+        "annotation": "За неделю с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo создано 5 новых issues и 2 PR, при этом ни один issue не закрыт, и ни один PR не слит. По сравнению с учебной предыдущей неделей количество созданных issues выросло на 3, закрытых стало меньше на 1, а созданных PR стало больше на 1. Среди типов issues больше всего багов — 2, а также по одному issue неизвестного типа, фичи и задачи. Все активности принадлежат автору Zawh-cpu.",
+        "html": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\"><h1>Еженедельная статистика GitHub</h1><p>Zawh-cpu/test_avito_repo</p><p>2026-12-16T21:53:00.000Z ≤ событие &lt; 2026-12-23T21:53:00.000Z</p><p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p><h2>Итого</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>total</th><td>5 (Δ +3)</td><td>0 (Δ -1)</td><td>2 (Δ +1)</td><td>0 (Δ 0)</td></tr></table><h2>По типам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>bug</th><td>2 (Δ +1)</td><td>0 (Δ -1)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr><tr><th>feature</th><td>1 (Δ +1)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr><tr><th>pull_request</th><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>2 (Δ +1)</td><td>0 (Δ 0)</td></tr><tr><th>task</th><td>1 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr><tr><th>unknown</th><td>1 (Δ +1)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td><td>0 (Δ 0)</td></tr></table><h2>По авторам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>Zawh-cpu</th><td>5 (Δ +3)</td><td>0 (Δ -1)</td><td>2 (Δ +1)</td><td>0 (Δ 0)</td></tr></table><h2>AI-комментарий недели</h2><p>За неделю с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo создано 5 новых issues и 2 PR, при этом ни один issue не закрыт, и ни один PR не слит. По сравнению с учебной предыдущей неделей количество созданных issues выросло на 3, закрытых стало меньше на 1, а созданных PR стало больше на 1. Среди типов issues больше всего багов — 2, а также по одному issue неизвестного типа, фичи и задачи. Все активности принадлежат автору Zawh-cpu.</p></body></html>",
+        "subject": "GitHub: недельный отчёт 2026-12-23"
+      }
+    ],
+    "error": {
+      "message": "Real Gmail OAuth credentials and REPORT_EMAIL_TO are required; snapshot/HTML are ready, no mail delivery claimed [line 123]",
+      "description": null
+    }
+  },
+  {
+    "id": "37",
+    "status": "error",
+    "mode": "manual",
+    "startedAt": "2026-12-23T21:52:23.397Z",
+    "stoppedAt": "2026-12-23T21:52:29.574Z",
+    "workflow": "weekly",
+    "nodes": [
+      "Manual Report",
+      "Report Period",
+      "Query issues_created",
+      "Search issues_created",
+      "Collect issues_created",
+      "Query issues_closed",
+      "Search issues_closed",
+      "Collect issues_closed",
+      "Query prs_created",
+      "Search prs_created",
+      "Collect prs_created",
+      "Query prs_merged",
+      "Search prs_merged",
+      "Collect prs_merged",
+      "Group Statistics",
+      "Previous Week",
+      "Compute Delta",
+      "Weekly AI Annotation Model",
+      "Weekly AI Annotation",
+      "Assemble Report",
+      "Weekly Snapshot",
+      "Save Weekly Snapshot",
+      "Gmail Configured?",
+      "Gmail Setup Required"
+    ],
+    "last_node": "Gmail Setup Required",
+    "Report Period": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:52:00.000Z",
+        "period_end": "2026-12-23T21:52:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:52:00.000Z|2026-12-23T21:52:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:52:00.000Z|2026-12-16T21:52:00.000Z"
+      }
+    ],
+    "Group Statistics": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:52:00.000Z",
+        "period_end": "2026-12-23T21:52:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:52:00.000Z|2026-12-23T21:52:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:52:00.000Z|2026-12-16T21:52:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        }
+      }
+    ],
+    "Compute Delta": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:52:00.000Z",
+        "period_end": "2026-12-23T21:52:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:52:00.000Z|2026-12-23T21:52:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:52:00.000Z|2026-12-16T21:52:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": false,
+          "reason": "Нет снимка предыдущего периода",
+          "totals": null,
+          "by_type": {},
+          "by_author": {}
+        }
+      }
+    ],
+    "Assemble Report": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:52:00.000Z",
+        "period_end": "2026-12-23T21:52:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:52:00.000Z|2026-12-23T21:52:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:52:00.000Z|2026-12-16T21:52:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 5,
+            "issues_closed": 0,
+            "prs_created": 2,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "bug": {
+              "issues_created": 2,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 5,
+              "issues_closed": 0,
+              "prs_created": 2,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": false,
+          "reason": "Нет снимка предыдущего периода",
+          "totals": null,
+          "by_type": {},
+          "by_author": {}
+        },
+        "annotation": "За период с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo было создано 5 новых issues и 2 pull request, при этом ни один issue не был закрыт, а pull request не смержен. Распределение созданных issues по типам: 2 баг-репорта, по одному feature, task и unknown. Все активности принадлежат автору Zawh-cpu. Данных для сравнения с предыдущей неделей нет.",
+        "html": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\"><h1>Еженедельная статистика GitHub</h1><p>Zawh-cpu/test_avito_repo</p><p>2026-12-16T21:52:00.000Z ≤ событие &lt; 2026-12-23T21:52:00.000Z</p><p>Δ недоступен: нет предыдущего снимка.</p><h2>Итого</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>total</th><td>5</td><td>0</td><td>2</td><td>0</td></tr></table><h2>По типам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>bug</th><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><th>feature</th><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>pull_request</th><td>0</td><td>0</td><td>2</td><td>0</td></tr><tr><th>task</th><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>unknown</th><td>1</td><td>0</td><td>0</td><td>0</td></tr></table><h2>По авторам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>Zawh-cpu</th><td>5</td><td>0</td><td>2</td><td>0</td></tr></table><h2>AI-комментарий недели</h2><p>За период с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo было создано 5 новых issues и 2 pull request, при этом ни один issue не был закрыт, а pull request не смержен. Распределение созданных issues по типам: 2 баг-репорта, по одному feature, task и unknown. Все активности принадлежат автору Zawh-cpu. Данных для сравнения с предыдущей неделей нет.</p></body></html>",
+        "subject": "GitHub: недельный отчёт 2026-12-23"
+      }
+    ],
+    "error": {
+      "message": "Real Gmail OAuth credentials and REPORT_EMAIL_TO are required; snapshot/HTML are ready, no mail delivery claimed [line 123]",
+      "description": null
+    }
+  },
+  {
+    "id": "32",
+    "status": "error",
+    "mode": "manual",
+    "startedAt": "2026-12-23T21:47:47.820Z",
+    "stoppedAt": "2026-12-23T21:47:52.515Z",
+    "workflow": "weekly",
+    "nodes": [
+      "Manual Report",
+      "Report Period",
+      "Query issues_created",
+      "Search issues_created",
+      "Collect issues_created",
+      "Query issues_closed",
+      "Search issues_closed",
+      "Collect issues_closed",
+      "Query prs_created",
+      "Search prs_created",
+      "Collect prs_created",
+      "Query prs_merged",
+      "Search prs_merged",
+      "Collect prs_merged",
+      "Group Statistics",
+      "Previous Week",
+      "Compute Delta",
+      "Weekly AI Annotation Model",
+      "Weekly AI Annotation",
+      "Assemble Report",
+      "Weekly Snapshot",
+      "Save Weekly Snapshot",
+      "Gmail Configured?",
+      "Gmail Setup Required"
+    ],
+    "last_node": "Gmail Setup Required",
+    "Report Period": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:47:00.000Z",
+        "period_end": "2026-12-23T21:47:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:47:00.000Z|2026-12-23T21:47:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:47:00.000Z|2026-12-16T21:47:00.000Z"
+      }
+    ],
+    "Group Statistics": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:47:00.000Z",
+        "period_end": "2026-12-23T21:47:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:47:00.000Z|2026-12-23T21:47:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:47:00.000Z|2026-12-16T21:47:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 4,
+            "issues_closed": 0,
+            "prs_created": 1,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "bug": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 4,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          }
+        }
+      }
+    ],
+    "Compute Delta": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:47:00.000Z",
+        "period_end": "2026-12-23T21:47:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:47:00.000Z|2026-12-23T21:47:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:47:00.000Z|2026-12-16T21:47:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 4,
+            "issues_closed": 0,
+            "prs_created": 1,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "bug": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 4,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": false,
+          "reason": "Нет снимка предыдущего периода",
+          "totals": null,
+          "by_type": {},
+          "by_author": {}
+        }
+      }
+    ],
+    "Assemble Report": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "period_start": "2026-12-16T21:47:00.000Z",
+        "period_end": "2026-12-23T21:47:00.000Z",
+        "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:47:00.000Z|2026-12-23T21:47:00.000Z",
+        "previous_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:47:00.000Z|2026-12-16T21:47:00.000Z",
+        "stats": {
+          "totals": {
+            "issues_created": 4,
+            "issues_closed": 0,
+            "prs_created": 1,
+            "prs_merged": 0
+          },
+          "by_type": {
+            "unknown": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "feature": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "task": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "bug": {
+              "issues_created": 1,
+              "issues_closed": 0,
+              "prs_created": 0,
+              "prs_merged": 0
+            },
+            "pull_request": {
+              "issues_created": 0,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          },
+          "by_author": {
+            "Zawh-cpu": {
+              "issues_created": 4,
+              "issues_closed": 0,
+              "prs_created": 1,
+              "prs_merged": 0
+            }
+          }
+        },
+        "delta": {
+          "available": false,
+          "reason": "Нет снимка предыдущего периода",
+          "totals": null,
+          "by_type": {},
+          "by_author": {}
+        },
+        "annotation": "За период с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo было создано 4 issue и 1 pull request. Закрытых issue и смерженных PR не зафиксировано. Данные по изменению показателей отсутствуют из-за отсутствия снимка предыдущего периода.",
+        "html": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\"><h1>Еженедельная статистика GitHub</h1><p>Zawh-cpu/test_avito_repo</p><p>2026-12-16T21:47:00.000Z ≤ событие &lt; 2026-12-23T21:47:00.000Z</p><p>Δ недоступен: нет предыдущего снимка.</p><h2>Итого</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>total</th><td>4</td><td>0</td><td>1</td><td>0</td></tr></table><h2>По типам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>bug</th><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>feature</th><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>pull_request</th><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><th>task</th><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>unknown</th><td>1</td><td>0</td><td>0</td><td>0</td></tr></table><h2>По авторам</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th><th>issues_created</th><th>issues_closed</th><th>prs_created</th><th>prs_merged</th></tr><tr><th>Zawh-cpu</th><td>4</td><td>0</td><td>1</td><td>0</td></tr></table><h2>AI-комментарий недели</h2><p>За период с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo было создано 4 issue и 1 pull request. Закрытых issue и смерженных PR не зафиксировано. Данные по изменению показателей отсутствуют из-за отсутствия снимка предыдущего периода.</p></body></html>",
+        "subject": "GitHub: недельный отчёт 2026-12-23"
+      }
+    ],
+    "error": {
+      "message": "Real Gmail OAuth credentials and REPORT_EMAIL_TO are required; snapshot/HTML are ready, no mail delivery claimed [line 123]",
+      "description": null
+    }
+  },
+  {
+    "id": "51",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:57:11.996Z",
+    "stoppedAt": "2026-12-23T21:57:27.643Z",
+    "workflow": "autofix",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Autofix Scope",
+      "Lookup Fixed Issue",
+      "Decide Autofix",
+      "Fix Required?",
+      "Read Managed File",
+      "Decode Managed File",
+      "Find Existing Fix PR",
+      "Existing Fix PR",
+      "Resume Fix PR?",
+      "Tests Before Fix",
+      "Require Reproduced Bug",
+      "Generate Fix Model",
+      "Generate Fix Parser",
+      "Generate Fix",
+      "Proposed Fix",
+      "Tests After Fix",
+      "Require Passing Tests",
+      "Read Main Ref",
+      "Prepare Fix Branch",
+      "Create Fix Branch",
+      "Verify Fix Branch Ref",
+      "Guard Branch Base",
+      "Commit Fixed File",
+      "Create Fix PR",
+      "Review Fix Context",
+      "Final Review Context",
+      "Independent AI Review Model",
+      "Independent AI Review Parser",
+      "Independent AI Review",
+      "AI Review Decision",
+      "Publish Fix Review",
+      "Review Approved?",
+      "Merge Fix PR",
+      "Require Confirmed Merge",
+      "Read Fixed Main File",
+      "Decode Main Verification",
+      "Verify Main Tests",
+      "Fixed Issue Record",
+      "Save Fixed Issue"
+    ],
+    "last_node": "Save Fixed Issue",
+    "Tests Before Fix": [
+      {
+        "passed": false,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 80,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 44.991,
+            "passed": false
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "Tests After Fix": [
+      {
+        "passed": true,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 80,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 44.99,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "AI Review Decision": [
+      {
+        "issue_id": "7229281459",
+        "issue_number": 8,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total does not round monetary totals to two decimals",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(49.99, 0.1) returns 44.991. Expected: 44.99. Keep validation subtotal>=0 and 0<=discount<=1, raising ValueError for invalid inputs. Return round(subtotal*(1-discount),2). This second synthetic case verifies a complete uninterrupted fix → tests → PR → independent review → merge run.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "cb6e1e30-ff1b-11f1-9c1f-b502a7b7b8b8",
+        "source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return subtotal * (1 - discount)\n",
+        "file_sha": "e5163073c8115d0b6874e0113125ebc787d8ca92",
+        "before_tests": {
+          "passed": false,
+          "checks": [
+            {
+              "subtotal": 100,
+              "discount": 0,
+              "expected": 100,
+              "actual": 100,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 0.2,
+              "expected": 80,
+              "actual": 80,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 0,
+              "discount": 0.3,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 49.99,
+              "discount": 0.1,
+              "expected": 44.99,
+              "actual": 44.991,
+              "passed": false
+            },
+            {
+              "subtotal": 100,
+              "discount": -0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": -1,
+              "discount": 0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            }
+          ]
+        },
+        "fixed_source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 - discount), 2)\n",
+        "summary": "Добавлено округление результата с помощью round(..., 2) для корректного возврата итоговой суммы с двумя десятичными знаками, как требует контракт.",
+        "after_tests": {
+          "passed": true,
+          "checks": [
+            {
+              "subtotal": 100,
+              "discount": 0,
+              "expected": 100,
+              "actual": 100,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 0.2,
+              "expected": 80,
+              "actual": 80,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 0,
+              "discount": 0.3,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 49.99,
+              "discount": 0.1,
+              "expected": 44.99,
+              "actual": 44.99,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": -0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": -1,
+              "discount": 0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            }
+          ]
+        },
+        "fixed_content": "ZGVmIGRpc2NvdW50ZWRfdG90YWwoc3VidG90YWwsIGRpc2NvdW50KToKICAgIGlmIHN1YnRvdGFsIDwgMDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJzdWJ0b3RhbCBtdXN0IGJlIG5vbi1uZWdhdGl2ZSIpCiAgICBpZiBub3QgMCA8PSBkaXNjb3VudCA8PSAxOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoImRpc2NvdW50IG11c3QgYmUgaW4gWzAsIDFdIikKICAgIHJldHVybiByb3VuZChzdWJ0b3RhbCAqICgxIC0gZGlzY291bnQpLCAyKQo=",
+        "base_sha": "59649cbc35e43b10f06d57611c32463abb4c8e93",
+        "branch": "ai-fix/issue-8",
+        "pr_number": 9,
+        "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/9",
+        "fix_sha": "ac73c5395f931a8a7443530d9b67e2a3ad39ee06",
+        "review": {
+          "approved": true,
+          "serious_findings": []
+        },
+        "approved": true
+      }
+    ],
+    "Merge Fix PR": [
+      {
+        "sha": "622e3c822507ce49cec15f029f14c15eb43093e5",
+        "merged": true,
+        "message": "Pull Request successfully merged"
+      }
+    ],
+    "Verify Main Tests": [
+      {
+        "passed": true,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 80,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 44.99,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "Save Fixed Issue": [
+      {
+        "issue_id": "7229281459",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/9",
+        "merge_sha": "622e3c822507ce49cec15f029f14c15eb43093e5",
+        "tests_passed": true,
+        "review_approved": true,
+        "completed_at": "2026-12-23T21:57:27.578Z",
+        "execution_id": "51",
+        "id": 2,
+        "createdAt": "2026-12-23T21:57:27.624Z",
+        "updatedAt": "2026-12-23T21:57:27.624Z"
+      }
+    ]
+  },
+  {
+    "id": "42",
+    "status": "success",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:55:38.262Z",
+    "stoppedAt": "2026-12-23T21:55:46.516Z",
+    "workflow": "autofix",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Autofix Scope",
+      "Lookup Fixed Issue",
+      "Decide Autofix",
+      "Fix Required?",
+      "Read Managed File",
+      "Decode Managed File",
+      "Find Existing Fix PR",
+      "Existing Fix PR",
+      "Resume Fix PR?",
+      "Read Existing Candidate",
+      "Prepare Resumed Fix",
+      "Tests Resumed Fix",
+      "Resumed Review Context",
+      "Final Review Context",
+      "Independent AI Review Model",
+      "Independent AI Review Parser",
+      "Independent AI Review",
+      "AI Review Decision",
+      "Publish Fix Review",
+      "Review Approved?",
+      "Merge Fix PR",
+      "Require Confirmed Merge",
+      "Read Fixed Main File",
+      "Decode Main Verification",
+      "Verify Main Tests",
+      "Fixed Issue Record",
+      "Save Fixed Issue"
+    ],
+    "last_node": "Save Fixed Issue",
+    "AI Review Decision": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a",
+        "source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 + discount), 2)\n",
+        "file_sha": "682d61b404df07af8a45ad4a046053eea7685ec0",
+        "resume": {
+          "url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7",
+          "id": 6013161475,
+          "node_id": "PR_kwDOWfT9Ec8AAAABZmmQAw",
+          "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+          "diff_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7.diff",
+          "patch_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7.patch",
+          "issue_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7",
+          "commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/commits",
+          "review_comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/comments",
+          "review_comment_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/comments{/number}",
+          "comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7/comments",
+          "statuses_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+          "number": 7,
+          "state": "open",
+          "locked": false,
+          "title": "AI fix: issue #6",
+          "user": {
+            "login": "Zawh-cpu",
+            "id": 63731182,
+            "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+            "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Zawh-cpu",
+            "html_url": "https://github.com/Zawh-cpu",
+            "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+            "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+            "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+            "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+            "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Closes #6\n\nИсправлена арифметика: вместо сложения скидки используется вычитание, чтобы корректно вычислять итоговую сумму с учётом скидки.\n\nDeterministic tests: 8/8. Independent AI review follows before merge.",
+          "labels": [],
+          "milestone": null,
+          "active_lock_reason": null,
+          "created_at": "2026-12-23T21:50:21Z",
+          "updated_at": "2026-12-23T21:53:11Z",
+          "closed_at": null,
+          "merged_at": null,
+          "merge_commit_sha": "1bd3f01c0549493059dba696f8a585e5b6c0a933",
+          "assignee": null,
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "head": {
+            "label": "Zawh-cpu:ai-fix/issue-6",
+            "ref": "ai-fix/issue-6",
+            "repo": {
+              "id": 1509227793,
+              "node_id": "R_kgDOWfT9EQ",
+              "name": "test_avito_repo",
+              "full_name": "Zawh-cpu/test_avito_repo",
+              "owner": {
+                "login": "Zawh-cpu",
+                "id": 63731182,
+                "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+                "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/Zawh-cpu",
+                "html_url": "https://github.com/Zawh-cpu",
+                "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+                "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+                "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+                "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+                "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+                "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+                "type": "User",
+                "user_view_type": "public",
+                "site_admin": false
+              },
+              "private": true,
+              "fork": false,
+              "archived": false,
+              "disabled": false,
+              "description": null,
+              "homepage": null,
+              "language": "Python",
+              "visibility": "private",
+              "is_template": false,
+              "topics": [],
+              "forks_count": 0,
+              "forks": 0,
+              "stargazers_count": 0,
+              "watchers_count": 0,
+              "watchers": 0,
+              "open_issues_count": 7,
+              "open_issues": 7,
+              "size": 3,
+              "default_branch": "main",
+              "has_issues": true,
+              "has_projects": true,
+              "has_wiki": true,
+              "has_pages": false,
+              "has_downloads": false,
+              "has_discussions": false,
+              "has_pull_requests": true,
+              "pushed_at": "2026-12-23T21:50:20Z",
+              "created_at": "2026-12-23T20:54:07Z",
+              "updated_at": "2026-12-23T21:47:41Z",
+              "allow_forking": true,
+              "web_commit_signoff_required": false,
+              "pull_request_creation_policy": "all",
+              "license": null,
+              "url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo",
+              "html_url": "https://github.com/Zawh-cpu/test_avito_repo",
+              "archive_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/{archive_format}{/ref}",
+              "assignees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/assignees{/user}",
+              "blobs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/blobs{/sha}",
+              "branches_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/branches{/branch}",
+              "collaborators_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/collaborators{/collaborator}",
+              "comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/comments{/number}",
+              "commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/commits{/sha}",
+              "compare_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/compare/{base}...{head}",
+              "contents_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contents/{+path}",
+              "contributors_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contributors",
+              "deployments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/deployments",
+              "downloads_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/downloads",
+              "events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/events",
+              "forks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/forks",
+              "git_commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/commits{/sha}",
+              "git_refs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/refs{/sha}",
+              "git_tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/tags{/sha}",
+              "git_url": "git://github.com/Zawh-cpu/test_avito_repo.git",
+              "issue_comment_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/comments{/number}",
+              "issue_events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/events{/number}",
+              "issues_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues{/number}",
+              "keys_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/keys{/key_id}",
+              "labels_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/labels{/name}",
+              "languages_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/languages",
+              "merges_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/merges",
+              "milestones_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/milestones{/number}",
+              "notifications_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/notifications{?since,all,participating}",
+              "pulls_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls{/number}",
+              "releases_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/releases{/id}",
+              "ssh_url": "git@github.com:Zawh-cpu/test_avito_repo.git",
+              "stargazers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/stargazers",
+              "statuses_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/{sha}",
+              "subscribers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscribers",
+              "subscription_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscription",
+              "tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/tags",
+              "teams_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/teams",
+              "trees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/trees{/sha}",
+              "clone_url": "https://github.com/Zawh-cpu/test_avito_repo.git",
+              "mirror_url": null,
+              "hooks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/hooks",
+              "svn_url": "https://github.com/Zawh-cpu/test_avito_repo"
+            },
+            "sha": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+            "user": {
+              "login": "Zawh-cpu",
+              "id": 63731182,
+              "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+              "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Zawh-cpu",
+              "html_url": "https://github.com/Zawh-cpu",
+              "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+              "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+              "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+              "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+              "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            }
+          },
+          "base": {
+            "label": "Zawh-cpu:main",
+            "ref": "main",
+            "repo": {
+              "id": 1509227793,
+              "node_id": "R_kgDOWfT9EQ",
+              "name": "test_avito_repo",
+              "full_name": "Zawh-cpu/test_avito_repo",
+              "owner": {
+                "login": "Zawh-cpu",
+                "id": 63731182,
+                "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+                "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/Zawh-cpu",
+                "html_url": "https://github.com/Zawh-cpu",
+                "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+                "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+                "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+                "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+                "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+                "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+                "type": "User",
+                "user_view_type": "public",
+                "site_admin": false
+              },
+              "private": true,
+              "fork": false,
+              "archived": false,
+              "disabled": false,
+              "description": null,
+              "homepage": null,
+              "language": "Python",
+              "visibility": "private",
+              "is_template": false,
+              "topics": [],
+              "forks_count": 0,
+              "forks": 0,
+              "stargazers_count": 0,
+              "watchers_count": 0,
+              "watchers": 0,
+              "open_issues_count": 7,
+              "open_issues": 7,
+              "size": 3,
+              "default_branch": "main",
+              "has_issues": true,
+              "has_projects": true,
+              "has_wiki": true,
+              "has_pages": false,
+              "has_downloads": false,
+              "has_discussions": false,
+              "has_pull_requests": true,
+              "pushed_at": "2026-12-23T21:50:20Z",
+              "created_at": "2026-12-23T20:54:07Z",
+              "updated_at": "2026-12-23T21:47:41Z",
+              "allow_forking": true,
+              "web_commit_signoff_required": false,
+              "pull_request_creation_policy": "all",
+              "license": null,
+              "url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo",
+              "html_url": "https://github.com/Zawh-cpu/test_avito_repo",
+              "archive_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/{archive_format}{/ref}",
+              "assignees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/assignees{/user}",
+              "blobs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/blobs{/sha}",
+              "branches_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/branches{/branch}",
+              "collaborators_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/collaborators{/collaborator}",
+              "comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/comments{/number}",
+              "commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/commits{/sha}",
+              "compare_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/compare/{base}...{head}",
+              "contents_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contents/{+path}",
+              "contributors_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contributors",
+              "deployments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/deployments",
+              "downloads_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/downloads",
+              "events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/events",
+              "forks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/forks",
+              "git_commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/commits{/sha}",
+              "git_refs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/refs{/sha}",
+              "git_tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/tags{/sha}",
+              "git_url": "git://github.com/Zawh-cpu/test_avito_repo.git",
+              "issue_comment_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/comments{/number}",
+              "issue_events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/events{/number}",
+              "issues_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues{/number}",
+              "keys_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/keys{/key_id}",
+              "labels_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/labels{/name}",
+              "languages_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/languages",
+              "merges_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/merges",
+              "milestones_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/milestones{/number}",
+              "notifications_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/notifications{?since,all,participating}",
+              "pulls_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls{/number}",
+              "releases_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/releases{/id}",
+              "ssh_url": "git@github.com:Zawh-cpu/test_avito_repo.git",
+              "stargazers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/stargazers",
+              "statuses_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/{sha}",
+              "subscribers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscribers",
+              "subscription_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscription",
+              "tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/tags",
+              "teams_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/teams",
+              "trees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/trees{/sha}",
+              "clone_url": "https://github.com/Zawh-cpu/test_avito_repo.git",
+              "mirror_url": null,
+              "hooks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/hooks",
+              "svn_url": "https://github.com/Zawh-cpu/test_avito_repo"
+            },
+            "sha": "dd32e5eaa05ade0fb5670701055a9c3dd8bbaba7",
+            "user": {
+              "login": "Zawh-cpu",
+              "id": 63731182,
+              "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+              "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Zawh-cpu",
+              "html_url": "https://github.com/Zawh-cpu",
+              "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+              "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+              "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+              "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+              "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            }
+          },
+          "_links": {
+            "comments": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7/comments"
+            },
+            "commits": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/commits"
+            },
+            "statuses": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/e0164a781e970be37aea1e0dc852d4d3d450a0c2"
+            },
+            "html": {
+              "href": "https://github.com/Zawh-cpu/test_avito_repo/pull/7"
+            },
+            "issue": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7"
+            },
+            "review_comments": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/comments"
+            },
+            "review_comment": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/comments{/number}"
+            },
+            "self": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7"
+            }
+          },
+          "author_association": "OWNER",
+          "auto_merge": null,
+          "draft": false
+        },
+        "fixed_source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 - discount), 2)\n",
+        "pr_number": 7,
+        "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+        "fix_sha": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+        "after_tests": {
+          "passed": true,
+          "checks": [
+            {
+              "subtotal": 100,
+              "discount": 0,
+              "expected": 100,
+              "actual": 100,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 0.2,
+              "expected": 80,
+              "actual": 80,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 0,
+              "discount": 0.3,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 49.99,
+              "discount": 0.1,
+              "expected": 44.99,
+              "actual": 44.99,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": -0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": -1,
+              "discount": 0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            }
+          ]
+        },
+        "review": {
+          "approved": true,
+          "serious_findings": []
+        },
+        "approved": true
+      }
+    ],
+    "Merge Fix PR": [
+      {
+        "sha": "c93063ef55a584dd69ef4d976a317a5ab89911c2",
+        "merged": true,
+        "message": "Pull Request successfully merged"
+      }
+    ],
+    "Verify Main Tests": [
+      {
+        "passed": true,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 80,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 44.99,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "Save Fixed Issue": [
+      {
+        "issue_id": "7229079543",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+        "merge_sha": "c93063ef55a584dd69ef4d976a317a5ab89911c2",
+        "tests_passed": true,
+        "review_approved": true,
+        "completed_at": "2026-12-23T21:55:46.442Z",
+        "execution_id": "42",
+        "id": 1,
+        "createdAt": "2026-12-23T21:55:46.495Z",
+        "updatedAt": "2026-12-23T21:55:46.495Z"
+      }
+    ]
+  },
+  {
+    "id": "39",
+    "status": "error",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:53:06.856Z",
+    "stoppedAt": "2026-12-23T21:53:12.555Z",
+    "workflow": "autofix",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Autofix Scope",
+      "Lookup Fixed Issue",
+      "Decide Autofix",
+      "Fix Required?",
+      "Read Managed File",
+      "Decode Managed File",
+      "Find Existing Fix PR",
+      "Existing Fix PR",
+      "Resume Fix PR?",
+      "Read Existing Candidate",
+      "Prepare Resumed Fix",
+      "Tests Resumed Fix",
+      "Resumed Review Context",
+      "Final Review Context",
+      "Independent AI Review Model",
+      "Independent AI Review Parser",
+      "Independent AI Review",
+      "AI Review Decision",
+      "Publish Fix Review",
+      "Review Approved?",
+      "Merge Blocked"
+    ],
+    "last_node": "Merge Blocked",
+    "AI Review Decision": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a",
+        "source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 + discount), 2)\n",
+        "file_sha": "682d61b404df07af8a45ad4a046053eea7685ec0",
+        "resume": {
+          "url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7",
+          "id": 6013161475,
+          "node_id": "PR_kwDOWfT9Ec8AAAABZmmQAw",
+          "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+          "diff_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7.diff",
+          "patch_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7.patch",
+          "issue_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7",
+          "commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/commits",
+          "review_comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/comments",
+          "review_comment_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/comments{/number}",
+          "comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7/comments",
+          "statuses_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+          "number": 7,
+          "state": "open",
+          "locked": false,
+          "title": "AI fix: issue #6",
+          "user": {
+            "login": "Zawh-cpu",
+            "id": 63731182,
+            "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+            "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Zawh-cpu",
+            "html_url": "https://github.com/Zawh-cpu",
+            "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+            "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+            "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+            "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+            "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Closes #6\n\nИсправлена арифметика: вместо сложения скидки используется вычитание, чтобы корректно вычислять итоговую сумму с учётом скидки.\n\nDeterministic tests: 8/8. Independent AI review follows before merge.",
+          "labels": [],
+          "milestone": null,
+          "active_lock_reason": null,
+          "created_at": "2026-12-23T21:50:21Z",
+          "updated_at": "2026-12-23T21:50:24Z",
+          "closed_at": null,
+          "merged_at": null,
+          "merge_commit_sha": "1bd3f01c0549493059dba696f8a585e5b6c0a933",
+          "assignee": null,
+          "assignees": [],
+          "requested_reviewers": [],
+          "requested_teams": [],
+          "head": {
+            "label": "Zawh-cpu:ai-fix/issue-6",
+            "ref": "ai-fix/issue-6",
+            "repo": {
+              "id": 1509227793,
+              "node_id": "R_kgDOWfT9EQ",
+              "name": "test_avito_repo",
+              "full_name": "Zawh-cpu/test_avito_repo",
+              "owner": {
+                "login": "Zawh-cpu",
+                "id": 63731182,
+                "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+                "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/Zawh-cpu",
+                "html_url": "https://github.com/Zawh-cpu",
+                "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+                "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+                "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+                "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+                "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+                "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+                "type": "User",
+                "user_view_type": "public",
+                "site_admin": false
+              },
+              "private": true,
+              "fork": false,
+              "archived": false,
+              "disabled": false,
+              "description": null,
+              "homepage": null,
+              "language": "Python",
+              "visibility": "private",
+              "is_template": false,
+              "topics": [],
+              "forks_count": 0,
+              "forks": 0,
+              "stargazers_count": 0,
+              "watchers_count": 0,
+              "watchers": 0,
+              "open_issues_count": 7,
+              "open_issues": 7,
+              "size": 0,
+              "default_branch": "main",
+              "has_issues": true,
+              "has_projects": true,
+              "has_wiki": true,
+              "has_pages": false,
+              "has_downloads": false,
+              "has_discussions": false,
+              "has_pull_requests": true,
+              "pushed_at": "2026-12-23T21:50:20Z",
+              "created_at": "2026-12-23T20:54:07Z",
+              "updated_at": "2026-12-23T21:47:41Z",
+              "allow_forking": true,
+              "web_commit_signoff_required": false,
+              "pull_request_creation_policy": "all",
+              "license": null,
+              "url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo",
+              "html_url": "https://github.com/Zawh-cpu/test_avito_repo",
+              "archive_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/{archive_format}{/ref}",
+              "assignees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/assignees{/user}",
+              "blobs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/blobs{/sha}",
+              "branches_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/branches{/branch}",
+              "collaborators_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/collaborators{/collaborator}",
+              "comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/comments{/number}",
+              "commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/commits{/sha}",
+              "compare_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/compare/{base}...{head}",
+              "contents_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contents/{+path}",
+              "contributors_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contributors",
+              "deployments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/deployments",
+              "downloads_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/downloads",
+              "events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/events",
+              "forks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/forks",
+              "git_commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/commits{/sha}",
+              "git_refs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/refs{/sha}",
+              "git_tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/tags{/sha}",
+              "git_url": "git://github.com/Zawh-cpu/test_avito_repo.git",
+              "issue_comment_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/comments{/number}",
+              "issue_events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/events{/number}",
+              "issues_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues{/number}",
+              "keys_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/keys{/key_id}",
+              "labels_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/labels{/name}",
+              "languages_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/languages",
+              "merges_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/merges",
+              "milestones_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/milestones{/number}",
+              "notifications_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/notifications{?since,all,participating}",
+              "pulls_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls{/number}",
+              "releases_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/releases{/id}",
+              "ssh_url": "git@github.com:Zawh-cpu/test_avito_repo.git",
+              "stargazers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/stargazers",
+              "statuses_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/{sha}",
+              "subscribers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscribers",
+              "subscription_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscription",
+              "tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/tags",
+              "teams_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/teams",
+              "trees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/trees{/sha}",
+              "clone_url": "https://github.com/Zawh-cpu/test_avito_repo.git",
+              "mirror_url": null,
+              "hooks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/hooks",
+              "svn_url": "https://github.com/Zawh-cpu/test_avito_repo"
+            },
+            "sha": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+            "user": {
+              "login": "Zawh-cpu",
+              "id": 63731182,
+              "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+              "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Zawh-cpu",
+              "html_url": "https://github.com/Zawh-cpu",
+              "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+              "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+              "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+              "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+              "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            }
+          },
+          "base": {
+            "label": "Zawh-cpu:main",
+            "ref": "main",
+            "repo": {
+              "id": 1509227793,
+              "node_id": "R_kgDOWfT9EQ",
+              "name": "test_avito_repo",
+              "full_name": "Zawh-cpu/test_avito_repo",
+              "owner": {
+                "login": "Zawh-cpu",
+                "id": 63731182,
+                "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+                "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/Zawh-cpu",
+                "html_url": "https://github.com/Zawh-cpu",
+                "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+                "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+                "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+                "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+                "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+                "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+                "type": "User",
+                "user_view_type": "public",
+                "site_admin": false
+              },
+              "private": true,
+              "fork": false,
+              "archived": false,
+              "disabled": false,
+              "description": null,
+              "homepage": null,
+              "language": "Python",
+              "visibility": "private",
+              "is_template": false,
+              "topics": [],
+              "forks_count": 0,
+              "forks": 0,
+              "stargazers_count": 0,
+              "watchers_count": 0,
+              "watchers": 0,
+              "open_issues_count": 7,
+              "open_issues": 7,
+              "size": 0,
+              "default_branch": "main",
+              "has_issues": true,
+              "has_projects": true,
+              "has_wiki": true,
+              "has_pages": false,
+              "has_downloads": false,
+              "has_discussions": false,
+              "has_pull_requests": true,
+              "pushed_at": "2026-12-23T21:50:20Z",
+              "created_at": "2026-12-23T20:54:07Z",
+              "updated_at": "2026-12-23T21:47:41Z",
+              "allow_forking": true,
+              "web_commit_signoff_required": false,
+              "pull_request_creation_policy": "all",
+              "license": null,
+              "url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo",
+              "html_url": "https://github.com/Zawh-cpu/test_avito_repo",
+              "archive_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/{archive_format}{/ref}",
+              "assignees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/assignees{/user}",
+              "blobs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/blobs{/sha}",
+              "branches_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/branches{/branch}",
+              "collaborators_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/collaborators{/collaborator}",
+              "comments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/comments{/number}",
+              "commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/commits{/sha}",
+              "compare_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/compare/{base}...{head}",
+              "contents_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contents/{+path}",
+              "contributors_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/contributors",
+              "deployments_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/deployments",
+              "downloads_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/downloads",
+              "events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/events",
+              "forks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/forks",
+              "git_commits_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/commits{/sha}",
+              "git_refs_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/refs{/sha}",
+              "git_tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/tags{/sha}",
+              "git_url": "git://github.com/Zawh-cpu/test_avito_repo.git",
+              "issue_comment_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/comments{/number}",
+              "issue_events_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/events{/number}",
+              "issues_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues{/number}",
+              "keys_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/keys{/key_id}",
+              "labels_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/labels{/name}",
+              "languages_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/languages",
+              "merges_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/merges",
+              "milestones_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/milestones{/number}",
+              "notifications_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/notifications{?since,all,participating}",
+              "pulls_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls{/number}",
+              "releases_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/releases{/id}",
+              "ssh_url": "git@github.com:Zawh-cpu/test_avito_repo.git",
+              "stargazers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/stargazers",
+              "statuses_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/{sha}",
+              "subscribers_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscribers",
+              "subscription_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/subscription",
+              "tags_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/tags",
+              "teams_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/teams",
+              "trees_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/git/trees{/sha}",
+              "clone_url": "https://github.com/Zawh-cpu/test_avito_repo.git",
+              "mirror_url": null,
+              "hooks_url": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/hooks",
+              "svn_url": "https://github.com/Zawh-cpu/test_avito_repo"
+            },
+            "sha": "dd32e5eaa05ade0fb5670701055a9c3dd8bbaba7",
+            "user": {
+              "login": "Zawh-cpu",
+              "id": 63731182,
+              "node_id": "MDQ6VXNlcjYzNzMxMTgy",
+              "avatar_url": "https://avatars.githubusercontent.com/u/63731182?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Zawh-cpu",
+              "html_url": "https://github.com/Zawh-cpu",
+              "followers_url": "https://api.github.com/users/Zawh-cpu/followers",
+              "following_url": "https://api.github.com/users/Zawh-cpu/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Zawh-cpu/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Zawh-cpu/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Zawh-cpu/subscriptions",
+              "organizations_url": "https://api.github.com/users/Zawh-cpu/orgs",
+              "repos_url": "https://api.github.com/users/Zawh-cpu/repos",
+              "events_url": "https://api.github.com/users/Zawh-cpu/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Zawh-cpu/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            }
+          },
+          "_links": {
+            "comments": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7/comments"
+            },
+            "commits": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/commits"
+            },
+            "statuses": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/statuses/e0164a781e970be37aea1e0dc852d4d3d450a0c2"
+            },
+            "html": {
+              "href": "https://github.com/Zawh-cpu/test_avito_repo/pull/7"
+            },
+            "issue": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/issues/7"
+            },
+            "review_comments": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7/comments"
+            },
+            "review_comment": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/comments{/number}"
+            },
+            "self": {
+              "href": "https://api.github.com/repos/Zawh-cpu/test_avito_repo/pulls/7"
+            }
+          },
+          "author_association": "OWNER",
+          "auto_merge": null,
+          "draft": false
+        },
+        "fixed_source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 - discount), 2)\n",
+        "pr_number": 7,
+        "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+        "fix_sha": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+        "after_tests": {
+          "passed": true,
+          "checks": [
+            {
+              "subtotal": 100,
+              "discount": 0,
+              "expected": 100,
+              "actual": 100,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 0.2,
+              "expected": 80,
+              "actual": 80,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 0,
+              "discount": 0.3,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 49.99,
+              "discount": 0.1,
+              "expected": 44.99,
+              "actual": 44.99,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": -0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": -1,
+              "discount": 0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            }
+          ]
+        },
+        "review": {
+          "approved": false,
+          "serious_findings": [
+            "The function still allows negative subtotal values to be passed, which should raise a ValueError according to the contract."
+          ]
+        },
+        "approved": false
+      }
+    ],
+    "error": {
+      "message": "Serious review findings: merge blocked [line 123]",
+      "description": null
+    }
+  },
+  {
+    "id": "34",
+    "status": "error",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:50:11.642Z",
+    "stoppedAt": "2026-12-23T21:50:24.867Z",
+    "workflow": "autofix",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Autofix Scope",
+      "Lookup Fixed Issue",
+      "Decide Autofix",
+      "Fix Required?",
+      "Read Managed File",
+      "Decode Managed File",
+      "Tests Before Fix",
+      "Require Reproduced Bug",
+      "Generate Fix Model",
+      "Generate Fix Parser",
+      "Generate Fix",
+      "Proposed Fix",
+      "Tests After Fix",
+      "Require Passing Tests",
+      "Read Main Ref",
+      "Prepare Fix Branch",
+      "Create Fix Branch",
+      "Verify Fix Branch Ref",
+      "Guard Branch Base",
+      "Commit Fixed File",
+      "Create Fix PR",
+      "Review Fix Context",
+      "Independent AI Review Model",
+      "Independent AI Review Parser",
+      "Independent AI Review",
+      "AI Review Decision",
+      "Publish Fix Review",
+      "Review Approved?",
+      "Merge Blocked"
+    ],
+    "last_node": "Merge Blocked",
+    "Tests Before Fix": [
+      {
+        "passed": false,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 120,
+            "passed": false
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 200,
+            "passed": false
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 54.99,
+            "passed": false
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "Tests After Fix": [
+      {
+        "passed": true,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 80,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 44.99,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "AI Review Decision": [
+      {
+        "issue_id": "7229079543",
+        "issue_number": 6,
+        "repository": "Zawh-cpu/test_avito_repo",
+        "title": "Bug: discounted_total adds the discount instead of subtracting it",
+        "body": "File: support_demo/pricing.py. Reproduction: discounted_total(100, 0.2) returns 120. Expected: 80. Contract: subtotal >= 0; discount between 0 and 1; round to 2 decimals; invalid inputs raise ValueError. Please fix the arithmetic while preserving validation and the function interface. This is the explicitly authorized practice 7.2 automated fix + review + merge demonstration.",
+        "author": "Zawh-cpu",
+        "reviewer": "Zawh-cpu",
+        "association": "OWNER",
+        "autofix": true,
+        "delivery_id": "7a022e84-ff1a-11f1-821a-3012196ef58a",
+        "source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 + discount), 2)\n",
+        "file_sha": "682d61b404df07af8a45ad4a046053eea7685ec0",
+        "before_tests": {
+          "passed": false,
+          "checks": [
+            {
+              "subtotal": 100,
+              "discount": 0,
+              "expected": 100,
+              "actual": 100,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 0.2,
+              "expected": 80,
+              "actual": 120,
+              "passed": false
+            },
+            {
+              "subtotal": 100,
+              "discount": 1,
+              "expected": 0,
+              "actual": 200,
+              "passed": false
+            },
+            {
+              "subtotal": 0,
+              "discount": 0.3,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 49.99,
+              "discount": 0.1,
+              "expected": 44.99,
+              "actual": 54.99,
+              "passed": false
+            },
+            {
+              "subtotal": 100,
+              "discount": -0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": -1,
+              "discount": 0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            }
+          ]
+        },
+        "fixed_source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return round(subtotal * (1 - discount), 2)\n",
+        "summary": "Исправлена арифметика: вместо сложения скидки используется вычитание, чтобы корректно вычислять итоговую сумму с учётом скидки.",
+        "after_tests": {
+          "passed": true,
+          "checks": [
+            {
+              "subtotal": 100,
+              "discount": 0,
+              "expected": 100,
+              "actual": 100,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 0.2,
+              "expected": 80,
+              "actual": 80,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 0,
+              "discount": 0.3,
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "subtotal": 49.99,
+              "discount": 0.1,
+              "expected": 44.99,
+              "actual": 44.99,
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": -0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": 100,
+              "discount": 1.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            },
+            {
+              "subtotal": -1,
+              "discount": 0.1,
+              "expected": "ValueError",
+              "actual": "ValueError",
+              "passed": true
+            }
+          ]
+        },
+        "fixed_content": "ZGVmIGRpc2NvdW50ZWRfdG90YWwoc3VidG90YWwsIGRpc2NvdW50KToKICAgIGlmIHN1YnRvdGFsIDwgMDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJzdWJ0b3RhbCBtdXN0IGJlIG5vbi1uZWdhdGl2ZSIpCiAgICBpZiBub3QgMCA8PSBkaXNjb3VudCA8PSAxOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoImRpc2NvdW50IG11c3QgYmUgaW4gWzAsIDFdIikKICAgIHJldHVybiByb3VuZChzdWJ0b3RhbCAqICgxIC0gZGlzY291bnQpLCAyKQo=",
+        "base_sha": "dd32e5eaa05ade0fb5670701055a9c3dd8bbaba7",
+        "branch": "ai-fix/issue-6",
+        "pr_number": 7,
+        "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+        "fix_sha": "e0164a781e970be37aea1e0dc852d4d3d450a0c2",
+        "review": {
+          "approved": false,
+          "serious_findings": [
+            "The arithmetic operation in the 'after' code is correct, but the 'before' code incorrectly adds the discount instead of subtracting it. This was fixed in the 'after' code."
+          ]
+        },
+        "approved": false
+      }
+    ],
+    "error": {
+      "message": "Serious review findings: merge blocked [line 123]",
+      "description": null
+    }
+  },
+  {
+    "id": "30",
+    "status": "error",
+    "mode": "integrated",
+    "startedAt": "2026-12-23T21:47:45.845Z",
+    "stoppedAt": "2026-12-23T21:47:52.614Z",
+    "workflow": "autofix",
+    "nodes": [
+      "Sub-workflow Input",
+      "Validate Autofix Scope",
+      "Lookup Fixed Issue",
+      "Decide Autofix",
+      "Fix Required?",
+      "Read Managed File",
+      "Decode Managed File",
+      "Tests Before Fix",
+      "Require Reproduced Bug",
+      "Generate Fix Model",
+      "Generate Fix Parser",
+      "Generate Fix",
+      "Proposed Fix",
+      "Tests After Fix",
+      "Require Passing Tests",
+      "Read Main Ref",
+      "Prepare Fix Branch",
+      "Create Fix Branch",
+      "Commit Fixed File"
+    ],
+    "last_node": "Commit Fixed File",
+    "Tests Before Fix": [
+      {
+        "passed": false,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 120,
+            "passed": false
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 200,
+            "passed": false
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 54.99,
+            "passed": false
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "Tests After Fix": [
+      {
+        "passed": true,
+        "checks": [
+          {
+            "subtotal": 100,
+            "discount": 0,
+            "expected": 100,
+            "actual": 100,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 0.2,
+            "expected": 80,
+            "actual": 80,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 0,
+            "discount": 0.3,
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "subtotal": 49.99,
+            "discount": 0.1,
+            "expected": 44.99,
+            "actual": 44.99,
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": -0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": 100,
+            "discount": 1.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          },
+          {
+            "subtotal": -1,
+            "discount": 0.1,
+            "expected": "ValueError",
+            "actual": "ValueError",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "error": {
+      "message": "The value in the \"JSON Body\" field is not valid JSON",
+      "description": "\"undefined\" is not valid JSON"
+    }
+  }
+]

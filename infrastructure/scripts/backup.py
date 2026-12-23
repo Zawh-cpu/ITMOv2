@@ -24,7 +24,8 @@ def backup():
                                      '-C','/home/node/.n8n','-czf','-','.'],
                            cwd=INFRA, stdout=stream, check=True)
         for source, name in [(INFRA/'.env.local','infra.env.local'), (ROOT/'.env','root.env'),
-                             (INFRA/'.state.json','state.json')]:
+                             (INFRA/'.state.json','state.json'),
+                             (INFRA/'.practice72-state.json','practice72-state.json')]:
             if source.exists():
                 shutil.copyfile(source, target/name)
                 (target/name).chmod(0o600)

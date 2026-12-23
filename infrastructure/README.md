@@ -136,3 +136,43 @@ make down       # volumes остаются
 
 План и журнал находятся в [moves.md](../moves.md).
 Пояснения для защиты — в [keypoints.md](../keypoints.md).
+
+## Практика 7.2
+
+Тот же стенд поддерживает Issues, классификатор, недельный отчёт и autofix.
+`make up` также собирает `fix-checker`: небольшой Python-контейнер для восьми
+детерминированных проверок одной учебной функции. Он не имеет credentials
+или host mounts; порт доступен только внутри Docker-сети.
+
+```bash
+make provision72
+make test72
+make report72
+```
+
+Для Gmail нужны OAuth Client ID/Secret, одноразовый вход через форму n8n и
+REPORT_EMAIL_TO в корневом `.env`. Refresh token получает и хранит сам n8n;
+вручную добавлять его в `.env` при таком подключении не требуется.
+Поддерживаются GMAIL_CLIENT_ID/GMAIL_CLIENT_SECRET и алиасы
+GOOGLE_OAUTH_CLIENT_ID/GOOGLE_OAUTH_CLIENT_SECRET. Google API key не подходит.
+[Пошаговое подключение](../practices/practice_07.2/GMAIL_SETUP.md).
+До подключения почты weekly workflow хранит реальные результаты и явно
+останавливается перед отправкой; его cron не активируется.
+
+Локальные ID объектов — в `.practice72-state.json`, reusable auth cookie jar —
+в `.n8n.session.json`. Оба файла приватные и игнорируются Git. Cookie jar
+не нужен при переносе: на новом адресе provision авторизуется заново.
+Backup включает `.practice72-state.json` (в архиве practice72-state.json);
+при восстановлении его нужно вернуть в инфраструктурную папку с правами 0600.
+
+Все модельные узлы ограничены прежним allowlist, Astra запрещена.
+Полное описание и статус реальных проверок: [SOLUTION.md](../practices/practice_07.2/SOLUTION.md).
+
+`make gmail` создаёт или открывает подготовленную Gmail OAuth2 credential.
+Client ID и Client Secret можно ввести прямо в n8n, затем один раз нажать
+Sign in with Google. Refresh token получает и хранит сам n8n. Пустая credential
+не включает отправку и cron; provision проверяет наличие OAuth-подключения.
+
+`N8N_EDITOR_URL` позволяет использовать localhost для локального OAuth callback,
+а `N8N_PUBLIC_URL` — отдельный публичный адрес GitHub webhooks. Скрипт tunnel
+настраивает эту пару, server — оба адреса на домен сервера.

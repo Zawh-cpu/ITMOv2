@@ -1,0 +1,1133 @@
+{
+  "name": "Practice 7.2 — Issues",
+  "nodes": [
+    {
+      "id": "34b68f9f-f5ce-5cf3-816d-67aa2f23161a",
+      "name": "GitHub Issues",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Zawh-cpu"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "test_avito_repo"
+        },
+        "events": [
+          "issues"
+        ],
+        "options": {}
+      },
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "SET_GITHUBAPI_CREDENTIAL",
+          "name": "Practice 7.1 GitHub"
+        }
+      },
+      "webhookId": "3f8c830c-4087-5fe7-8127-2ca5a351c7a8"
+    },
+    {
+      "id": "2780d431-6dfb-554b-94b8-44c9ba3e6f49",
+      "name": "Normalize Issue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nconst c=normalizeIssue($input.first().json,\"Zawh-cpu/test_avito_repo\",\"Zawh-cpu\"); return c?[{json:c}]:[];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "2eb4dc8f-37e9-54e4-8a44-caf209006add",
+      "name": "Lookup Processed Issue",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "processed_issues"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "issue_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.issue_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "position": [
+        480,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "id": "ff320bf8-5235-59be-b864-2ff1bd212d02",
+      "name": "Decide Issue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nconst c=$('Normalize Issue').first().json; const row=$input.all().map(i=>i.json).find(r=>r.issue_id===c.issue_id); return [{json:{...c,already_processed:!!row,existing:row||null}}];"
+      },
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "id": "4c7b9b68-31eb-545b-a4be-f9b10278db37",
+      "name": "New Issue?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "New Issue?",
+              "leftValue": "={{ !$json.already_processed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "id": "3832e9e6-1b86-51ec-8e94-4f82ba0aeda1",
+      "name": "Duplicate Issue Skipped",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nreturn [{json:{...$('Normalize Issue').first().json,status:'skipped',reason:'Issue already processed; no classifier or duplicate comment',route:$input.first().json.existing.type}}];"
+      },
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "id": "426e11a9-6708-5a3b-af4a-b2885b3909d0",
+      "name": "Execute Classifier",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "SET_CLASSIFIER_WORKFLOW_ID"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        1440,
+        0
+      ]
+    },
+    {
+      "id": "be41243d-ef71-5dce-affa-5da69d9d8482",
+      "name": "Route Classification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nconst c=classification($input.first().json); return [{json:{...$('Normalize Issue').first().json,...c}}];"
+      },
+      "position": [
+        1680,
+        0
+      ]
+    },
+    {
+      "id": "4c428bca-8b42-5175-acd7-1d45927e0fcf",
+      "name": "Switch Issue Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 4,
+        "output": "={{ [\"bug\",\"task\",\"feature\",\"unknown\"].indexOf($json.route) }}"
+      },
+      "position": [
+        1920,
+        0
+      ]
+    },
+    {
+      "id": "3f3d304c-c0ab-5b09-97ae-1615f38bd20e",
+      "name": "Label bug",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.issue_number }}/labels",
+        "method": "POST",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {labels:[$json.label]} }}"
+      },
+      "position": [
+        2160,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "SET_GITHUBAPI_CREDENTIAL",
+          "name": "Practice 7.1 GitHub"
+        }
+      }
+    },
+    {
+      "id": "90e5b87f-136e-579a-8bd3-ff547aa59053",
+      "name": "Label task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.issue_number }}/labels",
+        "method": "POST",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {labels:[$json.label]} }}"
+      },
+      "position": [
+        2400,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "SET_GITHUBAPI_CREDENTIAL",
+          "name": "Practice 7.1 GitHub"
+        }
+      }
+    },
+    {
+      "id": "0a519c45-2a0b-591e-a3ff-57661490f5e3",
+      "name": "Label feature",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.issue_number }}/labels",
+        "method": "POST",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {labels:[$json.label]} }}"
+      },
+      "position": [
+        2640,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "SET_GITHUBAPI_CREDENTIAL",
+          "name": "Practice 7.1 GitHub"
+        }
+      }
+    },
+    {
+      "id": "2bfb58ab-9aa0-5218-a6af-91b9fd9b0e51",
+      "name": "Label unknown",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.issue_number }}/labels",
+        "method": "POST",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {labels:[$json.label]} }}"
+      },
+      "position": [
+        2880,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "SET_GITHUBAPI_CREDENTIAL",
+          "name": "Practice 7.1 GitHub"
+        }
+      }
+    },
+    {
+      "id": "b9a05578-d062-52b1-98db-8e0177a5ee48",
+      "name": "Needs Comment?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Needs Comment?",
+              "leftValue": "={{ $('Route Classification').first().json.route !== 'unknown' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        3120,
+        0
+      ]
+    },
+    {
+      "id": "a5465a47-4d6b-54a1-8a2f-0c0d5b04a00f",
+      "name": "List Issue Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $('Normalize Issue').first().json.repository }}/issues/{{ $('Normalize Issue').first().json.issue_number }}/comments",
+        "method": "GET",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000,
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ $response.body.length < 100 }}",
+              "limitPagesFetched": false,
+              "requestInterval": 200
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "per_page",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "position": [
+        3360,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "SET_GITHUBAPI_CREDENTIAL",
+          "name": "Practice 7.1 GitHub"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b178adef-9090-5212-8e6c-67bdca9f4217",
+      "name": "Prepare Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nconst c=$('Route Classification').first().json;const found=$input.all().map(i=>i.json).find(r=>r.user?.login===c.reviewer&&r.body?.includes('<!-- practice72:'+c.issue_id+' -->')); return [{json:{...c,existing_comment:found?.id||null,reply:issueReply(c)}}];"
+      },
+      "position": [
+        3600,
+        0
+      ]
+    },
+    {
+      "id": "1f3049b4-5c29-5265-b384-d7a7b4174a7b",
+      "name": "Reply Missing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Reply Missing?",
+              "leftValue": "={{ !$json.existing_comment }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        3840,
+        0
+      ]
+    },
+    {
+      "id": "09c201b6-be2a-5659-a54b-5857a77510cb",
+      "name": "Publish Issue Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.repository }}/issues/{{ $json.issue_number }}/comments",
+        "method": "POST",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {body:$json.reply} }}"
+      },
+      "position": [
+        4080,
+        0
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "SET_GITHUBAPI_CREDENTIAL",
+          "name": "Practice 7.1 GitHub"
+        }
+      }
+    },
+    {
+      "id": "f1822c60-8b27-558c-9ed8-3c6006f911e2",
+      "name": "Comment Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nconst c=$('Route Classification').first().json;return [{json:{...c,comment_id:String($input.first().json.id)}}];"
+      },
+      "position": [
+        4320,
+        0
+      ]
+    },
+    {
+      "id": "52365dad-5677-5c2c-b526-51ff4e5b0be9",
+      "name": "Recovered Comment Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nreturn [{json:{...$('Route Classification').first().json,comment_id:String($input.first().json.existing_comment)}}];"
+      },
+      "position": [
+        4560,
+        0
+      ]
+    },
+    {
+      "id": "9dc9b146-fcd0-5fc4-a1ac-fbbca44ae98a",
+      "name": "Unknown Without Comment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nreturn [{json:{...$('Route Classification').first().json,comment_id:''}}];"
+      },
+      "position": [
+        4800,
+        0
+      ]
+    },
+    {
+      "id": "4ef0bef5-f123-54e7-b35f-34a77a0fccf2",
+      "name": "Processed Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nconst c=$input.first().json;return [{json:{issue_id:c.issue_id,repository:c.repository,issue_number:c.issue_number,author:c.author,type:c.route,confidence:c.confidence,label:c.label,processed_at:new Date().toISOString(),comment_id:c.comment_id,execution_id:String($execution.id)}}];"
+      },
+      "position": [
+        5040,
+        0
+      ]
+    },
+    {
+      "id": "63176963-53ca-5b6d-8716-94e52ccf909b",
+      "name": "Save Processed Issue",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "processed_issues"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "issue_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.issue_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "issue_id": "={{ $json.issue_id }}",
+            "repository": "={{ $json.repository }}",
+            "issue_number": "={{ $json.issue_number }}",
+            "author": "={{ $json.author }}",
+            "type": "={{ $json.type }}",
+            "confidence": "={{ $json.confidence }}",
+            "label": "={{ $json.label }}",
+            "processed_at": "={{ $json.processed_at }}",
+            "comment_id": "={{ $json.comment_id }}",
+            "execution_id": "={{ $json.execution_id }}"
+          },
+          "schema": [
+            {
+              "id": "issue_id",
+              "displayName": "issue_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "repository",
+              "displayName": "repository",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "issue_number",
+              "displayName": "issue_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "author",
+              "displayName": "author",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "label",
+              "displayName": "label",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comment_id",
+              "displayName": "comment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "position": [
+        5280,
+        0
+      ]
+    },
+    {
+      "id": "03da5fd8-a5c4-539b-8b7b-22fcd6b20f97",
+      "name": "Autofix Requested?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Autofix Requested?",
+              "leftValue": "={{ $('Normalize Issue').first().json.autofix && ($json.type === 'bug' || $json.route === 'bug') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        5520,
+        0
+      ]
+    },
+    {
+      "id": "8cd9c1c4-bd25-59e9-b3e1-d7290c9bd266",
+      "name": "Autofix Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "'use strict';\nconst SUPPORT_MODELS = ['gpt-4.1-mini','gpt-4o-mini'];\nfunction safeModel(model) {\n  if (!SUPPORT_MODELS.includes(model) || /astra/i.test(model)) throw new Error('Forbidden model');\n  return model;\n}\nfunction unwrap(value) {\n  const result = value.output ?? value.text ?? value;\n  return typeof result === 'string' ? JSON.parse(result) : result;\n}\nfunction normalizeIssue(event, repository, reviewer) {\n  const b=event.body || {};\n  if(event.headers?.['x-github-event']!=='issues'||b.action!=='opened'||b.repository?.full_name!==repository||b.issue?.pull_request) return null;\n  const i=b.issue;\n  if(!i?.id||!Number.isSafeInteger(i.number)||!i.user?.login) throw new Error('Invalid issue metadata');\n  return {issue_id:String(i.id),issue_number:i.number,repository,title:i.title||'',body:i.body||'',\n    author:i.user.login,reviewer,association:i.author_association||'NONE',\n    autofix:i.user.login===reviewer && (i.labels||[]).some(l=>(l.name||l)==='ai-autofix'),\n    delivery_id:event.headers['x-github-delivery']||''};\n}\nfunction classification(value) {\n  const r=unwrap(value);\n  if(typeof r.confidence!=='number'||!Number.isFinite(r.confidence)||r.confidence<0||r.confidence>1) throw new Error('Invalid confidence');\n  const recognized=['bug','task','feature'].includes(r.type);\n  const route=recognized && r.confidence>=0.8 ? r.type : 'unknown';\n  return {type:recognized?r.type:'unknown',confidence:r.confidence,route,label:route==='unknown'?'needs-triage':route};\n}\nfunction issueReply(ctx) {\n  if(ctx.route==='unknown') throw new Error('Unknown issues must never receive comments');\n  const welcome=['NONE','FIRST_TIMER','FIRST_TIME_CONTRIBUTOR'].includes(ctx.association)\n    ? `Привет, @${ctx.author}! Спасибо за обращение. Рекомендации: https://github.com/${ctx.repository}/blob/HEAD/CONTRIBUTING.md\\n\\n` : '';\n  return welcome+`AI-классификация: **${ctx.type}** (confidence ${ctx.confidence.toFixed(2)}). Обращение передано в соответствующую категорию.\\n\\n<!-- practice72:${ctx.issue_id} -->`;\n}\nfunction period(input, repository) {\n  const end=new Date(input.period_end||input.timestamp||Date.now());\n  if(!Number.isFinite(end.getTime())) throw new Error('Invalid report date');\n  end.setUTCSeconds(0,0);\n  const start=new Date(end.getTime()-7*86400000);\n  const previousStart=new Date(start.getTime()-7*86400000);\n  const key=(a,b)=>repository+'|'+a.toISOString()+'|'+b.toISOString();\n  return {repository,period_start:start.toISOString(),period_end:end.toISOString(),\n    snapshot_key:key(start,end),previous_key:key(previousStart,start)};\n}\nfunction searchItems(pages) {\n  if(!pages.length) throw new Error('No GitHub Search response');\n  const total=pages[0].total_count;\n  if(!Number.isSafeInteger(total)||total>1000||pages.some(p=>p.incomplete_results||p.total_count!==total)) throw new Error('Incomplete GitHub Search results');\n  const map=new Map();\n  for(const page of pages) {\n    if(!Array.isArray(page.items)) throw new Error('Invalid Search items');\n    for(const item of page.items) map.set(String(item.id),item);\n  }\n  if(map.size!==total) throw new Error('Pagination did not return all matches');\n  return [...map.values()];\n}\nfunction searchQuery(ctx, metric) {\n  const field={issues_created:'created',issues_closed:'closed',prs_created:'created',prs_merged:'merged'}[metric];\n  if(!field) throw new Error('Invalid metric');\n  const last=new Date(new Date(ctx.period_end).getTime()-1000).toISOString().replace('.000Z','Z');\n  const first=ctx.period_start.replace('.000Z','Z');\n  return `repo:${ctx.repository} is:${metric.startsWith('issues_')?'issue':'pr'} ${field}:${first}..${last}`;\n}\nfunction issueType(issue) {\n  const labels=(issue.labels||[]).map(l=>l.name||l);\n  if(labels.includes('needs-triage')) return 'unknown';\n  const types=['bug','task','feature'].filter(t=>labels.includes(t)||t==='feature'&&labels.includes('feature-request'));\n  return types.length===1?types[0]:'unknown';\n}\nfunction statistics(datasets) {\n  const metrics={issues_created:datasets.issues_created,issues_closed:datasets.issues_closed,\n    prs_created:datasets.prs_created,prs_merged:datasets.prs_merged};\n  const totals={},by_type={},by_author={};\n  for(const [metric,items] of Object.entries(metrics)) {\n    if(!Array.isArray(items)) throw new Error('Missing dataset '+metric);\n    totals[metric]=items.length;\n    for(const item of items) {\n      const isPr=!!item.pull_request;\n      if(metric.startsWith('issues_')&&isPr || metric.startsWith('prs_')&&!isPr) throw new Error('Issue/PR dataset mismatch');\n      const type=isPr?'pull_request':issueType(item);\n      const author=item.user?.login||'unknown';\n      for(const [target,key] of [[by_type,type],[by_author,author]]) {\n        target[key] ||= {issues_created:0,issues_closed:0,prs_created:0,prs_merged:0};\n        target[key][metric]++;\n      }\n    }\n  }\n  return {totals,by_type,by_author};\n}\nfunction compare(current, previousRow) {\n  if(!previousRow?.stats_json) return {available:false,reason:'Нет снимка предыдущего периода',totals:null,by_type:{},by_author:{}};\n  const previous=JSON.parse(previousRow.stats_json);\n  function subtract(a,b) {\n    const out={};\n    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])) {\n      const av=a?.[k]??0,bv=b?.[k]??0;\n      out[k]=typeof av==='object'||typeof bv==='object'?subtract(av||{},bv||{}):av-bv;\n    }\n    return out;\n  }\n  return {available:true,previous_source:previousRow.source,totals:subtract(current.totals,previous.totals),\n    by_type:subtract(current.by_type,previous.by_type),by_author:subtract(current.by_author,previous.by_author)};\n}\nfunction escapeHtml(text) {\n  return String(text??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n}\nfunction reportHtml(ctx, annotation) {\n  if(typeof annotation!=='string'||!annotation.trim()) throw new Error('Missing AI annotation');\n  const metrics=['issues_created','issues_closed','prs_created','prs_merged'];\n  const delta=v=>v>0?'+'+v:String(v);\n  function table(title,rows,deltas) {\n    const body=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>'<tr><th>'+escapeHtml(key)+'</th>'+metrics.map(m=>'<td>'+row[m]+(ctx.delta.available?' (Δ '+delta(deltas?.[key]?.[m]||0)+')':'')+'</td>').join('')+'</tr>').join('');\n    return '<h2>'+title+'</h2><table border=\"1\" cellpadding=\"8\"><tr><th>Группа</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+body+'</table>';\n  }\n  return '<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\"><body style=\"font-family:Arial,sans-serif\">'+\n    '<h1>Еженедельная статистика GitHub</h1><p>'+escapeHtml(ctx.repository)+'</p><p>'+escapeHtml(ctx.period_start)+' ≤ событие &lt; '+escapeHtml(ctx.period_end)+'</p>'+\n    (ctx.delta.previous_source==='simulated'?'<p><strong>Предыдущая неделя — simulated: тестовая запись, разрешённая заданием.</strong></p>':'')+\n    (!ctx.delta.available?'<p>Δ недоступен: нет предыдущего снимка.</p>':'')+\n    table('Итого',{total:ctx.stats.totals},{total:ctx.delta.totals})+\n    table('По типам',ctx.stats.by_type,ctx.delta.by_type)+table('По авторам',ctx.stats.by_author,ctx.delta.by_author)+\n    '<h2>AI-комментарий недели</h2><p>'+escapeHtml(annotation).replace(/\\n/g,'<br>')+'</p></body></html>';\n}\n\nreturn [{json:$('Normalize Issue').first().json}];"
+      },
+      "position": [
+        5760,
+        0
+      ]
+    },
+    {
+      "id": "5a0ced1d-3ea6-586c-8bc1-02aa33b6c7b8",
+      "name": "Execute Autofix",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "SET_AUTOFIX_WORKFLOW_ID"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        6000,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Switch Issue Type": {
+      "main": [
+        [
+          {
+            "node": "Label bug",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Label task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Label feature",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Label unknown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label bug": {
+      "main": [
+        [
+          {
+            "node": "Needs Comment?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label task": {
+      "main": [
+        [
+          {
+            "node": "Needs Comment?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label feature": {
+      "main": [
+        [
+          {
+            "node": "Needs Comment?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label unknown": {
+      "main": [
+        [
+          {
+            "node": "Needs Comment?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Autofix Context": {
+      "main": [
+        [
+          {
+            "node": "Execute Autofix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub Issues": {
+      "main": [
+        [
+          {
+            "node": "Normalize Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Issue": {
+      "main": [
+        [
+          {
+            "node": "Lookup Processed Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Processed Issue": {
+      "main": [
+        [
+          {
+            "node": "Decide Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide Issue": {
+      "main": [
+        [
+          {
+            "node": "New Issue?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Issue?": {
+      "main": [
+        [
+          {
+            "node": "Execute Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Duplicate Issue Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Classifier": {
+      "main": [
+        [
+          {
+            "node": "Route Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Classification": {
+      "main": [
+        [
+          {
+            "node": "Switch Issue Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Comment?": {
+      "main": [
+        [
+          {
+            "node": "List Issue Comments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unknown Without Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Issue Comments": {
+      "main": [
+        [
+          {
+            "node": "Prepare Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Reply": {
+      "main": [
+        [
+          {
+            "node": "Reply Missing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply Missing?": {
+      "main": [
+        [
+          {
+            "node": "Publish Issue Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recovered Comment Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Issue Reply": {
+      "main": [
+        [
+          {
+            "node": "Comment Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comment Record": {
+      "main": [
+        [
+          {
+            "node": "Processed Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recovered Comment Record": {
+      "main": [
+        [
+          {
+            "node": "Processed Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unknown Without Comment": {
+      "main": [
+        [
+          {
+            "node": "Processed Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Processed Record": {
+      "main": [
+        [
+          {
+            "node": "Save Processed Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Processed Issue": {
+      "main": [
+        [
+          {
+            "node": "Autofix Requested?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Autofix Requested?": {
+      "main": [
+        [
+          {
+            "node": "Autofix Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Issue Skipped": {
+      "main": [
+        [
+          {
+            "node": "Autofix Requested?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Moscow",
+    "executionTimeout": 1800,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {}
+}

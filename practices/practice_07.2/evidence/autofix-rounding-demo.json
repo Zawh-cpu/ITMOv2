@@ -1,0 +1,8 @@
+{
+  "repository": "Zawh-cpu/test_avito_repo",
+  "bug_commit": "59649cbc35e43b10f06d57611c32463abb4c8e93",
+  "issue_id": "7229281459",
+  "issue_number": 8,
+  "issue_url": "https://github.com/Zawh-cpu/test_avito_repo/issues/8",
+  "buggy_source": "def discounted_total(subtotal, discount):\n    if subtotal < 0:\n        raise ValueError(\"subtotal must be non-negative\")\n    if not 0 <= discount <= 1:\n        raise ValueError(\"discount must be in [0, 1]\")\n    return subtotal * (1 - discount)\n"
+}

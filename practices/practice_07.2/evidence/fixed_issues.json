@@ -1,0 +1,31 @@
+{
+  "count": 2,
+  "data": [
+    {
+      "issue_id": "7229079543",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/7",
+      "merge_sha": "c93063ef55a584dd69ef4d976a317a5ab89911c2",
+      "tests_passed": true,
+      "review_approved": true,
+      "completed_at": "2026-12-23T21:55:46.442Z",
+      "execution_id": "42",
+      "id": 1,
+      "createdAt": "2026-12-23T21:55:46.495Z",
+      "updatedAt": "2026-12-23T21:55:46.495Z"
+    },
+    {
+      "issue_id": "7229281459",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/9",
+      "merge_sha": "622e3c822507ce49cec15f029f14c15eb43093e5",
+      "tests_passed": true,
+      "review_approved": true,
+      "completed_at": "2026-12-23T21:57:27.578Z",
+      "execution_id": "51",
+      "id": 2,
+      "createdAt": "2026-12-23T21:57:27.624Z",
+      "updatedAt": "2026-12-23T21:57:27.624Z"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-12-23T22:58:10.802621+00:00",
+  "report_execution_id": "64",
+  "verification_execution_id": "65",
+  "verification_workflow_id": "30SEcEh4vLPuuKwh",
+  "message_id": "1a2a51f4e7935a7a",
+  "label_ids": [
+    "UNREAD",
+    "SENT",
+    "INBOX"
+  ],
+  "in_inbox": true,
+  "html_matches_report": true,
+  "html_sha256": "0959a0cb2f68bd84bd663b354edfb518d2fe3f9cbfe566bb5156cd6aa00832ef",
+  "subject": "GitHub: недельный отчёт 2026-12-23",
+  "date": "2026-12-23T22:57:02.000Z",
+  "method": "Native Gmail Get, exact sent message ID; no mailbox search or token export"
+}

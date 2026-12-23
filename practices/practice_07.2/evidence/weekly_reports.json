@@ -1,0 +1,80 @@
+{
+  "count": 5,
+  "data": [
+    {
+      "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:47:00.000Z|2026-12-23T21:47:00.000Z",
+      "period_start": "2026-12-16T21:47:00.000Z",
+      "period_end": "2026-12-23T21:47:00.000Z",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "stats_json": "{\"totals\":{\"issues_created\":4,\"issues_closed\":0,\"prs_created\":1,\"prs_merged\":0},\"by_type\":{\"unknown\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"feature\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"task\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"bug\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"pull_request\":{\"issues_created\":0,\"issues_closed\":0,\"prs_created\":1,\"prs_merged\":0}},\"by_author\":{\"Zawh-cpu\":{\"issues_created\":4,\"issues_closed\":0,\"prs_created\":1,\"prs_merged\":0}}}",
+      "source": "real",
+      "annotation": "За период с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo было создано 4 issue и 1 pull request. Закрытых issue и смерженных PR не зафиксировано. Данные по изменению показателей отсутствуют из-за отсутствия снимка предыдущего периода.",
+      "sent_at": "",
+      "message_id": "",
+      "execution_id": "32",
+      "id": 1,
+      "createdAt": "2026-12-23T21:47:52.405Z",
+      "updatedAt": "2026-12-23T21:47:52.405Z"
+    },
+    {
+      "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:51:00.000Z|2026-12-16T21:51:00.000Z",
+      "period_start": "2026-12-09T21:51:00.000Z",
+      "period_end": "2026-12-16T21:51:00.000Z",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "stats_json": "{\"totals\": {\"issues_created\": 2, \"issues_closed\": 1, \"prs_created\": 1, \"prs_merged\": 0}, \"by_type\": {\"bug\": {\"issues_created\": 1, \"issues_closed\": 1, \"prs_created\": 0, \"prs_merged\": 0}, \"task\": {\"issues_created\": 1, \"issues_closed\": 0, \"prs_created\": 0, \"prs_merged\": 0}, \"pull_request\": {\"issues_created\": 0, \"issues_closed\": 0, \"prs_created\": 1, \"prs_merged\": 0}}, \"by_author\": {\"Zawh-cpu\": {\"issues_created\": 2, \"issues_closed\": 1, \"prs_created\": 1, \"prs_merged\": 0}}}",
+      "source": "simulated",
+      "annotation": "Explicit simulated previous week, allowed by assignment",
+      "sent_at": "",
+      "message_id": "",
+      "execution_id": "simulated-fixture",
+      "id": 2,
+      "createdAt": "2026-12-23T21:51:12.249Z",
+      "updatedAt": "2026-12-23T21:51:12.249Z"
+    },
+    {
+      "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:52:00.000Z|2026-12-23T21:52:00.000Z",
+      "period_start": "2026-12-16T21:52:00.000Z",
+      "period_end": "2026-12-23T21:52:00.000Z",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "stats_json": "{\"totals\":{\"issues_created\":5,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0},\"by_type\":{\"bug\":{\"issues_created\":2,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"unknown\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"feature\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"task\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"pull_request\":{\"issues_created\":0,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0}},\"by_author\":{\"Zawh-cpu\":{\"issues_created\":5,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0}}}",
+      "source": "real",
+      "annotation": "За период с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo было создано 5 новых issues и 2 pull request, при этом ни один issue не был закрыт, а pull request не смержен. Распределение созданных issues по типам: 2 баг-репорта, по одному feature, task и unknown. Все активности принадлежат автору Zawh-cpu. Данных для сравнения с предыдущей неделей нет.",
+      "sent_at": "",
+      "message_id": "",
+      "execution_id": "37",
+      "id": 3,
+      "createdAt": "2026-12-23T21:52:29.530Z",
+      "updatedAt": "2026-12-23T21:52:29.530Z"
+    },
+    {
+      "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-09T21:53:00.000Z|2026-12-16T21:53:00.000Z",
+      "period_start": "2026-12-09T21:53:00.000Z",
+      "period_end": "2026-12-16T21:53:00.000Z",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "stats_json": "{\"totals\": {\"issues_created\": 2, \"issues_closed\": 1, \"prs_created\": 1, \"prs_merged\": 0}, \"by_type\": {\"bug\": {\"issues_created\": 1, \"issues_closed\": 1, \"prs_created\": 0, \"prs_merged\": 0}, \"task\": {\"issues_created\": 1, \"issues_closed\": 0, \"prs_created\": 0, \"prs_merged\": 0}, \"pull_request\": {\"issues_created\": 0, \"issues_closed\": 0, \"prs_created\": 1, \"prs_merged\": 0}}, \"by_author\": {\"Zawh-cpu\": {\"issues_created\": 2, \"issues_closed\": 1, \"prs_created\": 1, \"prs_merged\": 0}}}",
+      "source": "simulated",
+      "annotation": "Explicit simulated previous week, allowed by assignment",
+      "sent_at": "",
+      "message_id": "",
+      "execution_id": "simulated-fixture",
+      "id": 4,
+      "createdAt": "2026-12-23T21:53:51.611Z",
+      "updatedAt": "2026-12-23T21:53:51.611Z"
+    },
+    {
+      "snapshot_key": "Zawh-cpu/test_avito_repo|2026-12-16T21:53:00.000Z|2026-12-23T21:53:00.000Z",
+      "period_start": "2026-12-16T21:53:00.000Z",
+      "period_end": "2026-12-23T21:53:00.000Z",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "stats_json": "{\"totals\":{\"issues_created\":5,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0},\"by_type\":{\"bug\":{\"issues_created\":2,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"unknown\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"feature\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"task\":{\"issues_created\":1,\"issues_closed\":0,\"prs_created\":0,\"prs_merged\":0},\"pull_request\":{\"issues_created\":0,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0}},\"by_author\":{\"Zawh-cpu\":{\"issues_created\":5,\"issues_closed\":0,\"prs_created\":2,\"prs_merged\":0}}}",
+      "source": "real",
+      "annotation": "За неделю с 16 по 23 декабря 2026 года в репозитории Zawh-cpu/test_avito_repo создано 5 новых issues и 2 PR, при этом ни один issue не закрыт, и ни один PR не слит. По сравнению с учебной предыдущей неделей количество созданных issues выросло на 3, закрытых стало меньше на 1, а созданных PR стало больше на 1. Среди типов issues больше всего багов — 2, а также по одному issue с типами unknown, feature и task. Все активности принадлежат автору Zawh-cpu.",
+      "sent_at": "2026-12-23T22:57:02.419Z",
+      "message_id": "1a2a51f4e7935a7a",
+      "execution_id": "64",
+      "id": 5,
+      "createdAt": "2026-12-23T21:55:35.226Z",
+      "updatedAt": "2026-12-23T22:57:02.466Z"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Practice 7.2 Gmail Receipt Verification",
+  "nodes": [
+    {
+      "id": "976f59e0-ec24-5296-b826-1934d5e6888b",
+      "name": "Manual Receipt Check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "572a2626-3437-5ae6-bb68-1b5f44ce6fe5",
+      "name": "Read Exact Report",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "parameters": {
+        "resource": "message",
+        "operation": "get",
+        "messageId": "1a2a51f4e7935a7a",
+        "simple": false,
+        "options": {}
+      },
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "SET_GMAILOAUTH2_CREDENTIAL",
+          "name": "Practice 7.2 Gmail"
+        }
+      },
+      "webhookId": "bfe39bd7-a1a0-4378-9696-162c2a351ca4"
+    }
+  ],
+  "connections": {
+    "Manual Receipt Check": {
+      "main": [
+        [
+          {
+            "node": "Read Exact Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Moscow",
+    "executionTimeout": 1800,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {}
+}
