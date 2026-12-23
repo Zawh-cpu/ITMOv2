@@ -1,0 +1,701 @@
+
+> argon-web@0.1.0 test
+> vitest run --reporter=verbose -t server failure remains visible and permits retry
+
+
+ RUN  v5.0.5 /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/web
+
+ ↓ src/lib/geometry.test.ts > Restored map geometry > keeps curve endpoints and the midpoint of a straight route
+ ↓ src/lib/geometry.test.ts > Restored map geometry > puts opposite directed edges on different sides
+ ↓ src/lib/geometry.test.ts > Restored map geometry > trims an arrow at the target node boundary
+ ↓ src/lib/geometry.test.ts > Restored map geometry > moves a truck through multiple legs by time and stops at destination
+ ↓ src/lib/geometry.test.ts > Restored map geometry > does not draw a shipment when a network endpoint is missing
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > displays the empty state after an actual empty HTTP response
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows loading while GET is delayed, then renders the products
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows GET failure and retries without claiming that the catalog is empty
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > opens the labelled dialog, focuses SKU and restores focus on Escape
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > closes on Cancel without making a mutation
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > keeps Tab navigation inside the dialog
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows required errors and does not send an empty form
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects whitespace-only required fields
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects sku beyond the backend limit even if native maxlength is bypassed
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects name beyond the backend limit even if native maxlength is bypassed
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects description beyond the backend limit even if native maxlength is bypassed
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > completes the full client flow: input → POST → acknowledged card and success
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > submits the whole scenario using only the keyboard
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > prevents a second POST during delayed click, Enter and synchronous resubmission
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > retains fields on duplicate SKU, then succeeds after correction
+ × src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > server failure remains visible and permits retry 2048ms
+   → Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"padding-right: 1024px; overflow: hidden;"[39m
+[36m>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+  [36m>[39m
+    [36m<main[39m
+      [33maria-labelledby[39m=[32m"catalog-title"[39m
+      [33mclass[39m=[32m"page catalog-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-eyebrow"[39m
+      [36m>[39m
+        [0mУправление ассортиментом[0m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-head"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grow"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"catalog-title"[39m
+            [33mid[39m=[32m"catalog-title"[39m
+          [36m>[39m
+            [0mКаталог товаров[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"catalog-description"[39m
+          [36m>[39m
+            [0mВсе товары вашей сети — в одном месте.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-count"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"chip   compact static"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ms  s18 "[39m
+              [36m>[39m
+                [0minventory_2[0m
+              [36m</span>[39m
+              [0m0 в каталоге[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary css-1y2y140-MuiButtonBase-root-MuiButton-root"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiButton-icon MuiButton-startIcon css-wj0o18-MuiButton-startIcon"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ms  s18 "[39m
+            [36m>[39m
+              [0madd[0m
+            [36m</span>[39m
+          [36m</span>[39m
+          [0mНовый товар[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiTouchRipple-root css-r3djoj-MuiTouchRipple-root"[39m
+          [36m/>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-empty"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"empty"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ms  s48 "[39m
+          [36m>[39m
+            [0minventory_2[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-title-m"[39m
+            [33mstyle[39m=[32m"color: var(--md-on-surface);"[39m
+          [36m>[39m
+            [0mТоваров пока нет[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-body-m"[39m
+          [36m>[39m
+            [0mСоздайте первый товар, затем добавьте его на склады на карте.[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"MuiDialog-root MuiModal-root css-1424xw8-MuiModal-root-MuiDialog-root"[39m
+    [33mrole[39m=[32m"presentation"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"MuiBackdrop-root MuiModal-backdrop MuiDialog-backdrop css-1cennmq-MuiBackdrop-root-MuiDialog-backdrop"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mdata-testid[39m=[32m"sentinelStart"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"MuiDialog-container MuiDialog-scrollPaper css-45uc01-MuiDialog-container"[39m
+      [33mrole[39m=[32m"presentation"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_2_"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper MuiDialog-paperWidthSm MuiDialog-paperFullWidth css-1u6tl2p-MuiPaper-root-MuiDialog-paper"[39m
+        [33mdata-mui-focusable[39m=[32m""[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mstyle[39m=[32m"--Paper-shadow: 0px 11px 15px -7px rgba(0,0,0,0.2),0px 24px 38px 3px rgba(0,0,0,0.14),0px 9px 46px 8px rgba(0,0,0,0.12);"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"MuiTypography-root MuiTypography-h6 MuiDialogTitle-root css-xytb07-MuiTypography-root-MuiDialogTitle-root"[39m
+          [33mid[39m=[32m"_r_2_"[39m
+        [36m>[39m
+          [0mНовый товар[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"MuiDialogContent-root css-1yn1nqa-MuiDialogContent-root"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-form-intro"[39m
+          [36m>[39m
+            [0mДобавьте товар в общий каталог. Остатки можно настроить позже.[0m
+          [36m</p>[39m
+          [36m<form[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33mid[39m=[32m"product-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<fieldset[39m
+              [33mclass[39m=[32m"product-fields"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-cmpglg-MuiFormControl-root-MuiTextField-root"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled Mui-required MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined css-1ns5cci-MuiFormLabel-root-MuiInputLabel-root"[39m
+                  [33mdata-shrink[39m=[32m"true"[39m
+                  [33mfor[39m=[32m"product-sku"[39m
+                  [33mid[39m=[32m"product-sku-label"[39m
+                [36m>[39m
+                  [0mSKU[0m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"M...
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"padding-right: 1024px; overflow: hidden;"[39m
+[36m>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+  [36m>[39m
+    [36m<main[39m
+      [33maria-labelledby[39m=[32m"catalog-title"[39m
+      [33mclass[39m=[32m"page catalog-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-eyebrow"[39m
+      [36m>[39m
+        [0mУправление ассортиментом[0m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-head"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grow"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"catalog-title"[39m
+            [33mid[39m=[32m"catalog-title"[39m
+          [36m>[39m
+            [0mКаталог товаров[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"catalog-description"[39m
+          [36m>[39m
+            [0mВсе товары вашей сети — в одном месте.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-count"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"chip   compact static"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ms  s18 "[39m
+              [36m>[39m
+                [0minventory_2[0m
+              [36m</span>[39m
+              [0m0 в каталоге[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary css-1y2y140-MuiButtonBase-root-MuiButton-root"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiButton-icon MuiButton-startIcon css-wj0o18-MuiButton-startIcon"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ms  s18 "[39m
+            [36m>[39m
+              [0madd[0m
+            [36m</span>[39m
+          [36m</span>[39m
+          [0mНовый товар[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiTouchRipple-root css-r3djoj-MuiTouchRipple-root"[39m
+          [36m/>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-empty"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"empty"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ms  s48 "[39m
+          [36m>[39m
+            [0minventory_2[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-title-m"[39m
+            [33mstyle[39m=[32m"color: var(--md-on-surface);"[39m
+          [36m>[39m
+            [0mТоваров пока нет[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-body-m"[39m
+          [36m>[39m
+            [0mСоздайте первый товар, затем добавьте его на склады на карте.[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"MuiDialog-root MuiModal-root css-1424xw8-MuiModal-root-MuiDialog-root"[39m
+    [33mrole[39m=[32m"presentation"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"MuiBackdrop-root MuiModal-backdrop MuiDialog-backdrop css-1cennmq-MuiBackdrop-root-MuiDialog-backdrop"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mdata-testid[39m=[32m"sentinelStart"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"MuiDialog-container MuiDialog-scrollPaper css-45uc01-MuiDialog-container"[39m
+      [33mrole[39m=[32m"presentation"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_2_"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper MuiDialog-paperWidthSm MuiDialog-paperFullWidth css-1u6tl2p-MuiPaper-root-MuiDialog-paper"[39m
+        [33mdata-mui-focusable[39m=[32m""[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mstyle[39m=[32m"--Paper-shadow: 0px 11px 15px -7px rgba(0,0,0,0.2),0px 24px 38px 3px rgba(0,0,0,0.14),0px 9px 46px 8px rgba(0,0,0,0.12);"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"MuiTypography-root MuiTypography-h6 MuiDialogTitle-root css-xytb07-MuiTypography-root-MuiDialogTitle-root"[39m
+          [33mid[39m=[32m"_r_2_"[39m
+        [36m>[39m
+          [0mНовый товар[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"MuiDialogContent-root css-1yn1nqa-MuiDialogContent-root"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-form-intro"[39m
+          [36m>[39m
+            [0mДобавьте товар в общий каталог. Остатки можно настроить позже.[0m
+          [36m</p>[39m
+          [36m<form[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33mid[39m=[32m"product-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<fieldset[39m
+              [33mclass[39m=[32m"product-fields"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-cmpglg-MuiFormControl-root-MuiTextField-root"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled Mui-required MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined css-1ns5cci-MuiFormLabel-root-MuiInputLabel-root"[39m
+                  [33mdata-shrink[39m=[32m"true"[39m
+                  [33mfor[39m=[32m"product-sku"[39m
+                  [33mid[39m=[32m"product-sku-label"[39m
+                [36m>[39m
+                  [0mSKU[0m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"M...
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > handles a transport error and leaves a usable form
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > opens an existing product, PUTs its changes and renders the updated card
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  1 failed | 22 skipped (23)
+   Start at  02:34:21
+   Duration  4.48s (tests 39%, environment 22%, import 19%, setup 10%, transform 10%)
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.mts:5:41). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > server failure remains visible and permits retry
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"padding-right: 1024px; overflow: hidden;"[39m
+[36m>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+  [36m>[39m
+    [36m<main[39m
+      [33maria-labelledby[39m=[32m"catalog-title"[39m
+      [33mclass[39m=[32m"page catalog-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-eyebrow"[39m
+      [36m>[39m
+        [0mУправление ассортиментом[0m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-head"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grow"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"catalog-title"[39m
+            [33mid[39m=[32m"catalog-title"[39m
+          [36m>[39m
+            [0mКаталог товаров[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"catalog-description"[39m
+          [36m>[39m
+            [0mВсе товары вашей сети — в одном месте.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-count"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"chip   compact static"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ms  s18 "[39m
+              [36m>[39m
+                [0minventory_2[0m
+              [36m</span>[39m
+              [0m0 в каталоге[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary css-1y2y140-MuiButtonBase-root-MuiButton-root"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiButton-icon MuiButton-startIcon css-wj0o18-MuiButton-startIcon"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ms  s18 "[39m
+            [36m>[39m
+              [0madd[0m
+            [36m</span>[39m
+          [36m</span>[39m
+          [0mНовый товар[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiTouchRipple-root css-r3djoj-MuiTouchRipple-root"[39m
+          [36m/>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-empty"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"empty"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ms  s48 "[39m
+          [36m>[39m
+            [0minventory_2[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-title-m"[39m
+            [33mstyle[39m=[32m"color: var(--md-on-surface);"[39m
+          [36m>[39m
+            [0mТоваров пока нет[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-body-m"[39m
+          [36m>[39m
+            [0mСоздайте первый товар, затем добавьте его на склады на карте.[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"MuiDialog-root MuiModal-root css-1424xw8-MuiModal-root-MuiDialog-root"[39m
+    [33mrole[39m=[32m"presentation"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"MuiBackdrop-root MuiModal-backdrop MuiDialog-backdrop css-1cennmq-MuiBackdrop-root-MuiDialog-backdrop"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mdata-testid[39m=[32m"sentinelStart"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"MuiDialog-container MuiDialog-scrollPaper css-45uc01-MuiDialog-container"[39m
+      [33mrole[39m=[32m"presentation"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_2_"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper MuiDialog-paperWidthSm MuiDialog-paperFullWidth css-1u6tl2p-MuiPaper-root-MuiDialog-paper"[39m
+        [33mdata-mui-focusable[39m=[32m""[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mstyle[39m=[32m"--Paper-shadow: 0px 11px 15px -7px rgba(0,0,0,0.2),0px 24px 38px 3px rgba(0,0,0,0.14),0px 9px 46px 8px rgba(0,0,0,0.12);"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"MuiTypography-root MuiTypography-h6 MuiDialogTitle-root css-xytb07-MuiTypography-root-MuiDialogTitle-root"[39m
+          [33mid[39m=[32m"_r_2_"[39m
+        [36m>[39m
+          [0mНовый товар[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"MuiDialogContent-root css-1yn1nqa-MuiDialogContent-root"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-form-intro"[39m
+          [36m>[39m
+            [0mДобавьте товар в общий каталог. Остатки можно настроить позже.[0m
+          [36m</p>[39m
+          [36m<form[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33mid[39m=[32m"product-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<fieldset[39m
+              [33mclass[39m=[32m"product-fields"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-cmpglg-MuiFormControl-root-MuiTextField-root"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled Mui-required MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined css-1ns5cci-MuiFormLabel-root-MuiInputLabel-root"[39m
+                  [33mdata-shrink[39m=[32m"true"[39m
+                  [33mfor[39m=[32m"product-sku"[39m
+                  [33mid[39m=[32m"product-sku-label"[39m
+                [36m>[39m
+                  [0mSKU[0m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"M...
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"padding-right: 1024px; overflow: hidden;"[39m
+[36m>[39m
+  [36m<div[39m
+    [33maria-hidden[39m=[32m"true"[39m
+  [36m>[39m
+    [36m<main[39m
+      [33maria-labelledby[39m=[32m"catalog-title"[39m
+      [33mclass[39m=[32m"page catalog-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-eyebrow"[39m
+      [36m>[39m
+        [0mУправление ассортиментом[0m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-head"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grow"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"catalog-title"[39m
+            [33mid[39m=[32m"catalog-title"[39m
+          [36m>[39m
+            [0mКаталог товаров[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"catalog-description"[39m
+          [36m>[39m
+            [0mВсе товары вашей сети — в одном месте.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-count"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"chip   compact static"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ms  s18 "[39m
+              [36m>[39m
+                [0minventory_2[0m
+              [36m</span>[39m
+              [0m0 в каталоге[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary css-1y2y140-MuiButtonBase-root-MuiButton-root"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiButton-icon MuiButton-startIcon css-wj0o18-MuiButton-startIcon"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ms  s18 "[39m
+            [36m>[39m
+              [0madd[0m
+            [36m</span>[39m
+          [36m</span>[39m
+          [0mНовый товар[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"MuiTouchRipple-root css-r3djoj-MuiTouchRipple-root"[39m
+          [36m/>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"catalog-empty"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"empty"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ms  s48 "[39m
+          [36m>[39m
+            [0minventory_2[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-title-m"[39m
+            [33mstyle[39m=[32m"color: var(--md-on-surface);"[39m
+          [36m>[39m
+            [0mТоваров пока нет[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"t-body-m"[39m
+          [36m>[39m
+            [0mСоздайте первый товар, затем добавьте его на склады на карте.[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"MuiDialog-root MuiModal-root css-1424xw8-MuiModal-root-MuiDialog-root"[39m
+    [33mrole[39m=[32m"presentation"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"MuiBackdrop-root MuiModal-backdrop MuiDialog-backdrop css-1cennmq-MuiBackdrop-root-MuiDialog-backdrop"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mdata-testid[39m=[32m"sentinelStart"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"MuiDialog-container MuiDialog-scrollPaper css-45uc01-MuiDialog-container"[39m
+      [33mrole[39m=[32m"presentation"[39m
+      [33mstyle[39m=[32m"opacity: 1; transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_2_"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper MuiDialog-paperWidthSm MuiDialog-paperFullWidth css-1u6tl2p-MuiPaper-root-MuiDialog-paper"[39m
+        [33mdata-mui-focusable[39m=[32m""[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mstyle[39m=[32m"--Paper-shadow: 0px 11px 15px -7px rgba(0,0,0,0.2),0px 24px 38px 3px rgba(0,0,0,0.14),0px 9px 46px 8px rgba(0,0,0,0.12);"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"MuiTypography-root MuiTypography-h6 MuiDialogTitle-root css-xytb07-MuiTypography-root-MuiDialogTitle-root"[39m
+          [33mid[39m=[32m"_r_2_"[39m
+        [36m>[39m
+          [0mНовый товар[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"MuiDialogContent-root css-1yn1nqa-MuiDialogContent-root"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-form-intro"[39m
+          [36m>[39m
+            [0mДобавьте товар в общий каталог. Остатки можно настроить позже.[0m
+          [36m</p>[39m
+          [36m<form[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33mid[39m=[32m"product-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<fieldset[39m
+              [33mclass[39m=[32m"product-fields"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-cmpglg-MuiFormControl-root-MuiTextField-root"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled Mui-required MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-outlined css-1ns5cci-MuiFormLabel-root-MuiInputLabel-root"[39m
+                  [33mdata-shrink[39m=[32m"true"[39m
+                  [33mfor[39m=[32m"product-sku"[39m
+                  [33mid[39m=[32m"product-sku-label"[39m
+                [36m>[39m
+                  [0mSKU[0m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"M...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/catalog/CatalogView.test.tsx:129:25
+    127|     }));
+    128|     const user = await openForm(); await fillForm(user); await user.cl…
+    129|     expect(await screen.findByRole('alert')).toHaveTextContent('API не…
+       |                         ^
+    130|     expect(screen.getByRole('alert')).toHaveTextContent('повторите поп…
+    131|     expect(screen.getByRole('textbox', { name: /^SKU/ })).toHaveValue(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

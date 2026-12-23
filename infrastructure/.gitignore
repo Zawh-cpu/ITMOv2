@@ -1,0 +1,6 @@
+.env*
+!.env.example
+backups/
+*.session.json
+.state.json
+.practice72-state.json

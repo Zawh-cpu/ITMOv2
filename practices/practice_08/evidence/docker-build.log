@@ -1,0 +1,213 @@
+make: Entering directory '/home/zawh/ITMO/AVITO/ITMOv2/infrastructure'
+docker compose up -d --build --wait
+ Image argon-practice08-web Building 
+ Image argon-practice08-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.13kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 998B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 575B done
+#3 DONE 0.0s
+
+#4 [web internal] load metadata for docker.io/library/node:22.24.0-alpine
+#4 ...
+
+#5 [api internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0-alpine
+#5 DONE 0.4s
+
+#6 [api internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-alpine
+#6 DONE 0.4s
+
+#7 [api internal] load .dockerignore
+#7 transferring context: 139B done
+#7 DONE 0.0s
+
+#8 [api internal] load build context
+#8 DONE 0.0s
+
+#9 [api build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e
+#9 resolve mcr.microsoft.com/dotnet/sdk:10.0-alpine@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e 0.1s done
+#9 DONE 0.1s
+
+#10 [api runtime 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a
+#10 resolve mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a 0.1s done
+#10 DONE 0.1s
+
+#8 [api internal] load build context
+#8 transferring context: 2.88kB done
+#8 DONE 0.0s
+
+#11 [api runtime 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [api runtime 3/4] RUN mkdir /data && chown app /data
+#12 CACHED
+
+#13 [api build 3/7] COPY src/Argonum.Logistics.Core/Argonum.Logistics.Core.csproj src/Argonum.Logistics.Core/
+#13 CACHED
+
+#14 [api build 2/7] WORKDIR /src
+#14 CACHED
+
+#15 [api build 4/7] COPY src/Argonum.Logistics.Api/Argonum.Logistics.Api.csproj src/Argonum.Logistics.Api/
+#15 CACHED
+
+#16 [api build 5/7] RUN dotnet restore src/Argonum.Logistics.Api
+#16 CACHED
+
+#17 [api build 6/7] COPY src src
+#17 CACHED
+
+#18 [api build 7/7] RUN dotnet publish src/Argonum.Logistics.Api -c Release -o /app --no-restore
+#18 CACHED
+
+#19 [api runtime 4/4] COPY --from=build /app .
+#19 CACHED
+
+#20 [api] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:e19d05f53b08a5068ec45e974032150f65d7e87c72e5e223a29b0cfea401812c done
+#20 exporting config sha256:136cef67280944b46d1152361b601be28b775ceaeffcc90fc502a31e533d3dcd done
+#20 exporting attestation manifest sha256:9362194750b5e2f936f734f6f66751142e806a6e429dbc630499ff5ed0c3be7b
+#20 ...
+
+#4 [web internal] load metadata for docker.io/library/node:22.24.0-alpine
+#4 DONE 0.7s
+
+#21 [web internal] load .dockerignore
+#21 transferring context: 98B done
+#21 DONE 0.0s
+
+#22 [web internal] load build context
+#22 DONE 0.0s
+
+#20 [api] exporting to image
+#20 exporting attestation manifest sha256:9362194750b5e2f936f734f6f66751142e806a6e429dbc630499ff5ed0c3be7b 0.0s done
+#20 exporting manifest list sha256:277d4ba5d4e784ab2cbc658cc1acc709d69050933d6f02955229d35d18b8e7e6 0.0s done
+#20 naming to docker.io/library/argon-practice08-api:latest done
+#20 unpacking to docker.io/library/argon-practice08-api:latest 0.0s done
+#20 DONE 0.2s
+
+#23 [web deps 1/4] FROM docker.io/library/node:22.24.0-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#23 resolve docker.io/library/node:22.24.0-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.1s done
+#23 DONE 0.1s
+
+#22 [web internal] load build context
+#22 transferring context: 362.74kB 0.0s done
+#22 DONE 0.0s
+
+#24 [web deps 2/4] WORKDIR /app
+#24 CACHED
+
+#25 [web deps 3/4] COPY package.json package-lock.json ./
+#25 DONE 0.1s
+
+#26 [web deps 4/4] RUN npm ci
+#26 ...
+
+#27 [api] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#26 [web deps 4/4] RUN npm ci
+#26 18.03 
+#26 18.03 added 241 packages, and audited 242 packages in 17s
+#26 18.03 
+#26 18.03 62 packages are looking for funding
+#26 18.03   run `npm fund` for details
+#26 18.03 
+#26 18.03 found 0 vulnerabilities
+#26 18.04 npm notice
+#26 18.04 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#26 18.04 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#26 18.04 npm notice To update run: npm install -g npm@12.2.3
+#26 18.04 npm notice
+#26 DONE 18.6s
+
+#28 [web build 3/5] COPY --from=deps /app/node_modules node_modules
+#28 CACHED
+
+#29 [web build 4/5] COPY . .
+#29 DONE 0.1s
+
+#30 [web build 5/5] RUN npm run build
+#30 1.033 
+#30 1.033 > argon-web@0.1.0 build
+#30 1.033 > next build
+#30 1.033 
+#30 1.643 ▲ Next.js 16.5.3 (Turbopack)
+#30 1.721 ✓ Running next.config.ts took 76ms
+#30 1.737 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#30 1.737 This information is used to shape Next.js' roadmap and prioritize features.
+#30 1.737 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#30 1.737 https://nextjs.org/telemetry
+#30 1.737 
+#30 1.836 
+#30 1.893   Creating an optimized production build ...
+#30 5.489 ✓ Compiled successfully in 3.6s
+#30 5.504   Running TypeScript ...
+#30 12.49   Finished TypeScript in 7.0s ...
+#30 12.50   Collecting page data using 6 workers ...
+#30 13.28   Generating static pages using 6 workers (0/4) ...
+#30 13.55   Generating static pages using 6 workers (1/4) 
+#30 13.60   Generating static pages using 6 workers (2/4) 
+#30 13.60   Generating static pages using 6 workers (3/4) 
+#30 13.60 ✓ Generating static pages using 6 workers (4/4) in 323ms
+#30 13.62   Finalizing page optimization ...
+#30 13.81 
+#30 13.82 Route (app)
+#30 13.82 ┌ ○ /
+#30 13.82 ├ ○ /_not-found
+#30 13.82 ├ ƒ /api/[...path]
+#30 13.82 └ ○ /icon.svg
+#30 13.82 
+#30 13.82 
+#30 13.82 ○  (Static)   prerendered as static content
+#30 13.82 ƒ  (Dynamic)  server-rendered on demand
+#30 13.82 
+#30 13.93 npm notice
+#30 13.93 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#30 13.93 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#30 13.93 npm notice To update run: npm install -g npm@12.2.3
+#30 13.93 npm notice
+#30 DONE 14.1s
+
+#31 [web runtime 3/4] COPY --from=build /app/.next/standalone ./
+#31 DONE 0.2s
+
+#32 [web runtime 4/4] COPY --from=build /app/.next/static ./.next/static
+#32 DONE 0.1s
+
+#33 [web] exporting to image
+#33 exporting layers
+#33 exporting layers 5.2s done
+#33 exporting manifest sha256:bef2af6068871da6b15530aab0c41e5f893644bd1773b25d20d89e4c303a0ed6 0.0s done
+#33 exporting config sha256:8d18bf4486aa430edafced6d722c286a97e49568bc28c271c310b48ff8e3fafd 0.0s done
+#33 exporting attestation manifest sha256:15e734d4771277ebf7bf00c072dc7e1f72c2c3caebe7e5c839a7077faf023f4d 0.0s done
+#33 exporting manifest list sha256:6b12cf6ee83c641686d1c3e41c85d1159d49f122a92d067a3d3063affed7ada7
+#33 exporting manifest list sha256:6b12cf6ee83c641686d1c3e41c85d1159d49f122a92d067a3d3063affed7ada7 0.0s done
+#33 naming to docker.io/library/argon-practice08-web:latest done
+#33 unpacking to docker.io/library/argon-practice08-web:latest
+#33 unpacking to docker.io/library/argon-practice08-web:latest 0.8s done
+#33 DONE 6.2s
+
+#34 [web] resolving provenance for metadata file
+#34 DONE 0.0s
+ Image argon-practice08-api Built 
+ Image argon-practice08-web Built 
+ Container argon-practice08-api-1 Running 
+ Container argon-practice08-web-1 Recreate 
+ Container argon-practice08-web-1 Recreated 
+ Container argon-practice08-api-1 Waiting 
+ Container argon-practice08-api-1 Healthy 
+ Container argon-practice08-web-1 Starting 
+ Container argon-practice08-web-1 Started 
+ Container argon-practice08-web-1 Waiting 
+ Container argon-practice08-api-1 Waiting 
+ Container argon-practice08-api-1 Healthy 
+ Container argon-practice08-web-1 Healthy 
+make: Leaving directory '/home/zawh/ITMO/AVITO/ITMOv2/infrastructure'

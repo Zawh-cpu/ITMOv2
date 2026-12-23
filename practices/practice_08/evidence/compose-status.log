@@ -1,0 +1,6 @@
+make: Entering directory '/home/zawh/ITMO/AVITO/ITMOv2/infrastructure'
+docker compose ps
+NAME                     IMAGE                                                                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+argon-practice08-api-1   sha256:e352d1b6b6f6b02d931c51de3d18cc1b5b60dd612af387eee020c339d69c4156   "dotnet Argonum.Logi…"   api       13 minutes ago   Up 13 minutes (healthy)   127.0.0.1:5281->8080/tcp
+argon-practice08-web-1   argon-practice08-web                                                      "docker-entrypoint.s…"   web       3 minutes ago    Up 3 minutes (healthy)    127.0.0.1:3000->3000/tcp
+make: Leaving directory '/home/zawh/ITMO/AVITO/ITMOv2/infrastructure'

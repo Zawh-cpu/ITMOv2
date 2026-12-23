@@ -1,4 +1,4 @@
-.PHONY: install test step1 step2 step3 step6
+.PHONY: install test step1 step2 step3 step6 step8
 
 install:
 	@echo "Для практик 1–2 ничего устанавливать не нужно."
@@ -16,3 +16,6 @@ step3:
 
 step6:
 	@$(MAKE) -s -C practices/practice_06 test
+
+step8:
+	@$(MAKE) -s -C practices/practice_08 test

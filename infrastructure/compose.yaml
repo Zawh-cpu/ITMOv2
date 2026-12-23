@@ -1,0 +1,40 @@
+name: argon-practice08
+services:
+  api:
+    build:
+      context: ../practices/practice_08/argon-logistics
+      dockerfile: src/Argonum.Logistics.Api/Dockerfile
+    environment:
+      ConnectionStrings__Argon: Data Source=/data/argon.db
+      Simulation__Enabled: 'true'
+      Simulation__SpeedFactor: '3'
+      Simulation__DispatchDelaySeconds: '6'
+    volumes:
+      - argon08-data:/data
+    ports:
+      - 127.0.0.1:${ARGON_API_PORT:-5281}:8080
+    healthcheck:
+      test: [CMD, wget, -qO-, http://localhost:8080/api/simulation]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  web:
+    build:
+      context: ../practices/practice_08/argon-logistics/web
+    environment:
+      API_URL: http://api:8080
+    ports:
+      - ${ARGON_BIND:-127.0.0.1}:${ARGON_WEB_PORT:-3000}:3000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/products').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+volumes:
+  argon08-data:

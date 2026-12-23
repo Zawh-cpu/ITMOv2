@@ -1,0 +1,39 @@
+
+> argon-web@0.1.0 test
+> vitest run --reporter=verbose -t server failure remains visible and permits retry
+
+
+ RUN  v5.0.5 /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/web
+
+ ↓ src/lib/geometry.test.ts > Restored map geometry > keeps curve endpoints and the midpoint of a straight route
+ ↓ src/lib/geometry.test.ts > Restored map geometry > puts opposite directed edges on different sides
+ ↓ src/lib/geometry.test.ts > Restored map geometry > trims an arrow at the target node boundary
+ ↓ src/lib/geometry.test.ts > Restored map geometry > moves a truck through multiple legs by time and stops at destination
+ ↓ src/lib/geometry.test.ts > Restored map geometry > does not draw a shipment when a network endpoint is missing
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > displays the empty state after an actual empty HTTP response
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows loading while GET is delayed, then renders the products
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows GET failure and retries without claiming that the catalog is empty
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > opens the labelled dialog, focuses SKU and restores focus on Escape
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > closes on Cancel without making a mutation
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > keeps Tab navigation inside the dialog
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows required errors and does not send an empty form
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects whitespace-only required fields
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects sku beyond the backend limit even if native maxlength is bypassed
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects name beyond the backend limit even if native maxlength is bypassed
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects description beyond the backend limit even if native maxlength is bypassed
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > completes the full client flow: input → POST → acknowledged card and success
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > submits the whole scenario using only the keyboard
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > prevents a second POST during delayed click, Enter and synchronous resubmission
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > retains fields on duplicate SKU, then succeeds after correction
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > server failure remains visible and permits retry 1035ms
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > handles a transport error and leaves a usable form
+ ↓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > opens an existing product, PUTs its changes and renders the updated card
+
+ Test Files  1 passed | 1 skipped (2)
+      Tests  1 passed | 22 skipped (23)
+   Start at  02:34:27
+   Duration  3.24s (environment 31%, tests 27%, import 26%, setup 12%, transform 5%)
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.mts:5:41). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.

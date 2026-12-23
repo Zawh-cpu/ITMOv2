@@ -1,0 +1,8 @@
+{
+  "mutation": "Disable request-error Alert rendering only",
+  "test": "server failure remains visible and permits retry",
+  "broken_exit_code": 1,
+  "restored_exit_code": 0,
+  "source_restored": true,
+  "source_sha256": "089f8041ae1b92fb705df30ed192f811e26e227ff55222841e676f643d031c93"
+}

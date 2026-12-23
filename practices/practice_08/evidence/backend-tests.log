@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/src/Argonum.Logistics.Core/Argonum.Logistics.Core.csproj (in 191 ms).
+  Restored /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/src/Argonum.Logistics.Api/Argonum.Logistics.Api.csproj (in 3.23 sec).
+  Restored /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/tests/Argonum.Logistics.Tests/Argonum.Logistics.Tests.csproj (in 3.86 sec).
+  Argonum.Logistics.Core -> /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/src/Argonum.Logistics.Core/bin/Debug/net10.0/Argonum.Logistics.Core.dll
+  Argonum.Logistics.Api -> /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/src/Argonum.Logistics.Api/bin/Debug/net10.0/Argonum.Logistics.Api.dll
+  Argonum.Logistics.Tests -> /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/tests/Argonum.Logistics.Tests/bin/Debug/net10.0/Argonum.Logistics.Tests.dll
+Test run for /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/tests/Argonum.Logistics.Tests/bin/Debug/net10.0/Argonum.Logistics.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   150, Skipped:     0, Total:   150, Duration: 22 s - Argonum.Logistics.Tests.dll (net10.0)

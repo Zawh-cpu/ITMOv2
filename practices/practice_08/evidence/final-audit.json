@@ -1,0 +1,12 @@
+{
+  "branch": "practice_08",
+  "base_commit": "f1fcdd27a4b1eaa2f8f0a3695d09fe8ed3c66d8a",
+  "import_commit": "ac45814a383379dd82f2d576774638f8b47bf92f",
+  "client_tests": 23,
+  "backend_tests": 150,
+  "screenshots": 21,
+  "documentation": "SOLUTION.md + AI_AUDIT.md + prototype + evidence",
+  "git_secret_scan_matches": [],
+  "mutation_source_restored": true,
+  "real_browser_proof": "browser.json"
+}

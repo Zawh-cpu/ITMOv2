@@ -1,0 +1,39 @@
+
+> argon-web@0.1.0 test
+> vitest run --reporter=verbose
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.mts:5:41). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08/argon-logistics/web
+
+ ✓ src/lib/geometry.test.ts > Restored map geometry > keeps curve endpoints and the midpoint of a straight route 8ms
+ ✓ src/lib/geometry.test.ts > Restored map geometry > puts opposite directed edges on different sides 1ms
+ ✓ src/lib/geometry.test.ts > Restored map geometry > trims an arrow at the target node boundary 1ms
+ ✓ src/lib/geometry.test.ts > Restored map geometry > moves a truck through multiple legs by time and stops at destination 2ms
+ ✓ src/lib/geometry.test.ts > Restored map geometry > does not draw a shipment when a network endpoint is missing 1ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > displays the empty state after an actual empty HTTP response 210ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows loading while GET is delayed, then renders the products 176ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows GET failure and retries without claiming that the catalog is empty 127ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > opens the labelled dialog, focuses SKU and restores focus on Escape 188ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > closes on Cancel without making a mutation 151ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > keeps Tab navigation inside the dialog 293ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > shows required errors and does not send an empty form 157ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects whitespace-only required fields 297ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects sku beyond the backend limit even if native maxlength is bypassed 661ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects name beyond the backend limit even if native maxlength is bypassed 548ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > rejects description beyond the backend limit even if native maxlength is bypassed 433ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > completes the full client flow: input → POST → acknowledged card and success 862ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > submits the whole scenario using only the keyboard 380ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > prevents a second POST during delayed click, Enter and synchronous resubmission 878ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > retains fields on duplicate SKU, then succeeds after correction 882ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > server failure remains visible and permits retry 579ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > handles a transport error and leaves a usable form 522ms
+ ✓ src/components/catalog/CatalogView.test.tsx > Catalog: visible user behavior over HTTP > opens an existing product, PUTs its changes and renders the updated card 365ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  02:36:26
+   Duration  10.00s (tests 72%, environment 13%, import 11%, setup 4%, transform 1%)
+

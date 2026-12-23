@@ -24,6 +24,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+!practices/practice_08/argon-logistics/web/src/lib/
+!practices/practice_08/argon-logistics/web/src/lib/**
 lib64/
 parts/
 sdist/
@@ -84,6 +86,7 @@ coverage.xml
 
 # Django stuff:
 *.log
+!practices/practice_08/evidence/*.log
 local_settings.py
 db.sqlite3
 

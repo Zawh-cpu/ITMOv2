@@ -1,0 +1,30 @@
+{
+  "verified_at": "2026-12-23T23:42:51.754747+00:00",
+  "base_url": "http://localhost:3000",
+  "response_source": "Real C# API via Next.js proxy; only response latency is injected",
+  "created_product": {
+    "id": 12,
+    "sku": "LAB08-234240",
+    "name": "Керамическая кружка · 234240",
+    "description": "Для утреннего кофе и спокойного старта дня."
+  },
+  "single_create_request_while_pending": true,
+  "duplicate_sku_status": 409,
+  "duplicate_sku_code": "product_sku_duplicate",
+  "corrected_retry_succeeded": true,
+  "keyboard_only_creation": true,
+  "keyboard_focus_style": {
+    "outline": "solid",
+    "width": "3px",
+    "color": "rgb(255, 255, 255)",
+    "background": "rgb(103, 80, 164)"
+  },
+  "primary_button_contrast": 6.44,
+  "mobile_widths": [
+    390,
+    320
+  ],
+  "horizontal_overflow": false,
+  "real_logistics_order_id": 2,
+  "runtime_errors": []
+}

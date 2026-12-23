@@ -1,0 +1,7 @@
+make: Entering directory '/home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08'
+cd argon-logistics/web && npm run typecheck
+
+> argon-web@0.1.0 typecheck
+> tsc --noEmit
+
+make: Leaving directory '/home/zawh/ITMO/AVITO/ITMOv2/practices/practice_08'

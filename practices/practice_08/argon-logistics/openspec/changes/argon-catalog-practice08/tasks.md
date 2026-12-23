@@ -1,0 +1,8 @@
+- [x] Restore missing client contracts/helpers.
+- [x] Create and review interactive AI prototype.
+- [x] Use Material UI and common theme.
+- [x] Implement accessible and responsive catalog create flow.
+- [x] Verify all HTTP states, validation, duplicate prevention and full client flow.
+- [x] Run a controlled test mutation and restore implementation.
+- [x] Build/test frontend/backend and demonstrate real API through Docker.
+- [x] Save audit, screenshots and submission documents.
