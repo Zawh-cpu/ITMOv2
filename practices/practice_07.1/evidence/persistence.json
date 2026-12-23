@@ -1,0 +1,7 @@
+{
+  "backup_dump_restored_in_separate_database": true,
+  "workflow_count": 1,
+  "execution_count": 5,
+  "credential_count": 2,
+  "live_table_rows_after_restart": 2
+}

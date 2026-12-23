@@ -1,0 +1,47 @@
+{
+  "scenario": "Missing table row + duplicate real webhook delivery",
+  "review_ids_unchanged": [
+    6487048074,
+    6487057702
+  ],
+  "additional_llm_calls": 0,
+  "serialized": true,
+  "executions": [
+    {
+      "id": "4",
+      "status": "success",
+      "startedAt": "2026-12-23T21:16:49.734Z",
+      "stoppedAt": "2026-12-23T21:16:51.226Z",
+      "nodes": [
+        "GitHub Events",
+        "Normalize Event",
+        "Get PR",
+        "Validate PR",
+        "Lookup Reviewed PR",
+        "Decide Review",
+        "Review Required?",
+        "List Existing Reviews",
+        "Find Published Review",
+        "Already Published?",
+        "Recover Record",
+        "Save Reviewed PR"
+      ]
+    },
+    {
+      "id": "5",
+      "status": "success",
+      "startedAt": "2026-12-23T21:16:51.262Z",
+      "stoppedAt": "2026-12-23T21:16:52.065Z",
+      "nodes": [
+        "GitHub Events",
+        "Normalize Event",
+        "Get PR",
+        "Validate PR",
+        "Lookup Reviewed PR",
+        "Decide Review",
+        "Review Required?",
+        "Duplicate Skipped"
+      ]
+    }
+  ]
+}

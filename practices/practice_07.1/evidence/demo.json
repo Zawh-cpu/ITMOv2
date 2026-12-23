@@ -1,0 +1,11 @@
+{
+  "repository": "Zawh-cpu/test_avito_repo",
+  "base_branch": "practice-71-baseline",
+  "base_sha": "0cd52da2d52ee8cb547ce78bf676c85430caecdc",
+  "original_branch": "main",
+  "branch": "practice-71-review-demo",
+  "pr_number": 1,
+  "pr_id": "6012484783",
+  "pr_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1",
+  "head_sha": "9b2d1eaee727e688159e16e3643728109635e258"
+}

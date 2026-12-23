@@ -1,0 +1,7 @@
+{
+  "source": "Actual n8n workflow export after successful executions",
+  "workflow_id": "kSlCoNbKxDjLO8z9",
+  "nodes": 25,
+  "credentials_replaced_with_placeholders": true,
+  "static_data_excluded": true
+}

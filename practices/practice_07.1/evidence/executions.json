@@ -1,0 +1,268 @@
+[
+  {
+    "id": "5",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:16:51.262Z",
+    "stoppedAt": "2026-12-23T21:16:52.065Z",
+    "last_node": "Duplicate Skipped",
+    "nodes": [
+      "GitHub Events",
+      "Normalize Event",
+      "Get PR",
+      "Validate PR",
+      "Lookup Reviewed PR",
+      "Decide Review",
+      "Review Required?",
+      "Duplicate Skipped"
+    ],
+    "Normalize Event": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "slot": "other",
+        "source": "/make_other_ai_review",
+        "event_id": "8009071219",
+        "model": "gpt-4o-mini",
+        "delivery_id": "c5cdfe60-ff15-11f1-8685-b08e629a55f1",
+        "reviewer": "Zawh-cpu"
+      }
+    ],
+    "Duplicate Skipped": [
+      {
+        "status": "skipped",
+        "reason": "PR already reviewed; no LLM or publication",
+        "pr_id": "6012484783",
+        "model": "gpt-4o-mini"
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:16:49.734Z",
+    "stoppedAt": "2026-12-23T21:16:51.226Z",
+    "last_node": "Save Reviewed PR",
+    "nodes": [
+      "GitHub Events",
+      "Normalize Event",
+      "Get PR",
+      "Validate PR",
+      "Lookup Reviewed PR",
+      "Decide Review",
+      "Review Required?",
+      "List Existing Reviews",
+      "Find Published Review",
+      "Already Published?",
+      "Recover Record",
+      "Save Reviewed PR"
+    ],
+    "Normalize Event": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "slot": "other",
+        "source": "/make_other_ai_review",
+        "event_id": "8009071219",
+        "model": "gpt-4o-mini",
+        "delivery_id": "c5cdfe60-ff15-11f1-8685-b08e629a55f1",
+        "reviewer": "Zawh-cpu"
+      }
+    ],
+    "Save Reviewed PR": [
+      {
+        "review_key": "practice71:6012484783:other:8009071219",
+        "pr_id": "6012484783",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "model": "gpt-4o-mini",
+        "head_sha": "9b2d1eaee727e688159e16e3643728109635e258",
+        "review_id": "6487057702",
+        "review_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1#pullrequestreview-6487057702",
+        "source": "/make_other_ai_review",
+        "reviewed_at": "2026-12-23T21:14:08Z",
+        "total_hunks": 4,
+        "comment_count": 4,
+        "execution_id": "4",
+        "id": 3,
+        "createdAt": "2026-12-23T21:16:51.203Z",
+        "updatedAt": "2026-12-23T21:16:51.203Z"
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:14:46.747Z",
+    "stoppedAt": "2026-12-23T21:14:47.592Z",
+    "last_node": "Duplicate Skipped",
+    "nodes": [
+      "GitHub Events",
+      "Normalize Event",
+      "Get PR",
+      "Validate PR",
+      "Lookup Reviewed PR",
+      "Decide Review",
+      "Review Required?",
+      "Duplicate Skipped"
+    ],
+    "Normalize Event": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "slot": "main",
+        "source": "/make_ai_review",
+        "event_id": "8009094081",
+        "model": "gpt-4.1-mini",
+        "delivery_id": "e0562014-ff15-11f1-9647-6607d300ec89",
+        "reviewer": "Zawh-cpu"
+      }
+    ],
+    "Duplicate Skipped": [
+      {
+        "status": "skipped",
+        "reason": "PR already reviewed; no LLM or publication",
+        "pr_id": "6012484783",
+        "model": "gpt-4.1-mini"
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:14:01.760Z",
+    "stoppedAt": "2026-12-23T21:14:09.752Z",
+    "last_node": "Save Reviewed PR",
+    "nodes": [
+      "GitHub Events",
+      "Normalize Event",
+      "Get PR",
+      "Validate PR",
+      "Lookup Reviewed PR",
+      "Decide Review",
+      "Review Required?",
+      "List Existing Reviews",
+      "Find Published Review",
+      "Already Published?",
+      "List PR Files",
+      "Prepare Hunks",
+      "Has Text Hunks?",
+      "Hunks To Requests",
+      "Review With Selected Model",
+      "Assemble Inline Review",
+      "Recheck PR Head",
+      "Guard Commit And Publish Body",
+      "Publish Inline Review",
+      "Successful Review Record",
+      "Save Reviewed PR"
+    ],
+    "Normalize Event": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "slot": "other",
+        "source": "/make_other_ai_review",
+        "event_id": "8009071219",
+        "model": "gpt-4o-mini",
+        "delivery_id": "c5cdfe60-ff15-11f1-8685-b08e629a55f1",
+        "reviewer": "Zawh-cpu"
+      }
+    ],
+    "Save Reviewed PR": [
+      {
+        "review_key": "practice71:6012484783:other:8009071219",
+        "pr_id": "6012484783",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "model": "gpt-4o-mini",
+        "head_sha": "9b2d1eaee727e688159e16e3643728109635e258",
+        "review_id": "6487057702",
+        "review_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1#pullrequestreview-6487057702",
+        "source": "/make_other_ai_review",
+        "reviewed_at": "2026-12-23T21:14:08Z",
+        "total_hunks": 4,
+        "comment_count": 4,
+        "execution_id": "2",
+        "id": 2,
+        "createdAt": "2026-12-23T21:14:09.732Z",
+        "updatedAt": "2026-12-23T21:14:09.732Z"
+      }
+    ],
+    "llm_calls": 4,
+    "returned_models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "tokens": 1173
+  },
+  {
+    "id": "1",
+    "status": "success",
+    "mode": "webhook",
+    "startedAt": "2026-12-23T21:13:11.416Z",
+    "stoppedAt": "2026-12-23T21:13:22.981Z",
+    "last_node": "Save Reviewed PR",
+    "nodes": [
+      "GitHub Events",
+      "Normalize Event",
+      "Get PR",
+      "Validate PR",
+      "Lookup Reviewed PR",
+      "Decide Review",
+      "Review Required?",
+      "List Existing Reviews",
+      "Find Published Review",
+      "Already Published?",
+      "List PR Files",
+      "Prepare Hunks",
+      "Has Text Hunks?",
+      "Hunks To Requests",
+      "Review With Selected Model",
+      "Assemble Inline Review",
+      "Recheck PR Head",
+      "Guard Commit And Publish Body",
+      "Publish Inline Review",
+      "Successful Review Record",
+      "Save Reviewed PR"
+    ],
+    "Normalize Event": [
+      {
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "slot": "main",
+        "source": "pull_request.opened",
+        "event_id": "6012484783",
+        "model": "gpt-4.1-mini",
+        "delivery_id": "a7a9ccac-ff15-11f1-9c0c-7463465929e2",
+        "reviewer": "Zawh-cpu"
+      }
+    ],
+    "Save Reviewed PR": [
+      {
+        "review_key": "practice71:6012484783:main",
+        "pr_id": "6012484783",
+        "repository": "Zawh-cpu/test_avito_repo",
+        "pr_number": 1,
+        "model": "gpt-4.1-mini",
+        "head_sha": "9b2d1eaee727e688159e16e3643728109635e258",
+        "review_id": "6487048074",
+        "review_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1#pullrequestreview-6487048074",
+        "source": "pull_request.opened",
+        "reviewed_at": "2026-12-23T21:13:21Z",
+        "total_hunks": 4,
+        "comment_count": 4,
+        "execution_id": "1",
+        "id": 1,
+        "createdAt": "2026-12-23T21:13:22.953Z",
+        "updatedAt": "2026-12-23T21:13:22.953Z"
+      }
+    ],
+    "llm_calls": 4,
+    "returned_models": [
+      "gpt-4.1-mini-2025-04-14"
+    ],
+    "tokens": 1280
+  }
+]

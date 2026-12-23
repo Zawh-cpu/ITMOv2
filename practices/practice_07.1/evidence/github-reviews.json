@@ -1,0 +1,18 @@
+[
+  {
+    "id": 6487048074,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1#pullrequestreview-6487048074",
+    "body": "## AI code review\n\nМодель: **gpt-4.1-mini**\nCommit: `9b2d1eaee727e688159e16e3643728109635e258`\nПроверено текстовых блоков: **4**. Результаты — в комментариях к строкам.\n\n<!-- practice71:6012484783:main -->\n<!-- practice71-meta:{\"model\":\"gpt-4.1-mini\",\"head_sha\":\"9b2d1eaee727e688159e16e3643728109635e258\",\"total_hunks\":4,\"comment_count\":4,\"source\":\"pull_request.opened\",\"tokens\":1280} -->",
+    "commit_id": "9b2d1eaee727e688159e16e3643728109635e258",
+    "submitted_at": "2026-12-23T21:13:21Z",
+    "state": "COMMENTED"
+  },
+  {
+    "id": 6487057702,
+    "html_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1#pullrequestreview-6487057702",
+    "body": "## AI code review\n\nМодель: **gpt-4o-mini**\nCommit: `9b2d1eaee727e688159e16e3643728109635e258`\nПроверено текстовых блоков: **4**. Результаты — в комментариях к строкам.\n\n<!-- practice71:6012484783:other:8009071219 -->\n<!-- practice71-meta:{\"model\":\"gpt-4o-mini\",\"head_sha\":\"9b2d1eaee727e688159e16e3643728109635e258\",\"total_hunks\":4,\"comment_count\":4,\"source\":\"/make_other_ai_review\",\"tokens\":1173} -->",
+    "commit_id": "9b2d1eaee727e688159e16e3643728109635e258",
+    "submitted_at": "2026-12-23T21:14:08Z",
+    "state": "COMMENTED"
+  }
+]

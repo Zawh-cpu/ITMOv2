@@ -1,0 +1,2 @@
+# Optional: only for screenshots, not needed by n8n or core tests.
+playwright==1.66.1

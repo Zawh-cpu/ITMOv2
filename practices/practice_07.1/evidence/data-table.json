@@ -1,0 +1,41 @@
+{
+  "count": 2,
+  "data": [
+    {
+      "review_key": "practice71:6012484783:main",
+      "pr_id": "6012484783",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "pr_number": 1,
+      "model": "gpt-4.1-mini",
+      "head_sha": "9b2d1eaee727e688159e16e3643728109635e258",
+      "review_id": "6487048074",
+      "review_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1#pullrequestreview-6487048074",
+      "source": "pull_request.opened",
+      "reviewed_at": "2026-12-23T21:13:21Z",
+      "total_hunks": 4,
+      "comment_count": 4,
+      "execution_id": "1",
+      "id": 1,
+      "createdAt": "2026-12-23T21:13:22.953Z",
+      "updatedAt": "2026-12-23T21:13:22.953Z"
+    },
+    {
+      "review_key": "practice71:6012484783:other:8009071219",
+      "pr_id": "6012484783",
+      "repository": "Zawh-cpu/test_avito_repo",
+      "pr_number": 1,
+      "model": "gpt-4o-mini",
+      "head_sha": "9b2d1eaee727e688159e16e3643728109635e258",
+      "review_id": "6487057702",
+      "review_url": "https://github.com/Zawh-cpu/test_avito_repo/pull/1#pullrequestreview-6487057702",
+      "source": "/make_other_ai_review",
+      "reviewed_at": "2026-12-23T21:14:08Z",
+      "total_hunks": 4,
+      "comment_count": 4,
+      "execution_id": "4",
+      "id": 3,
+      "createdAt": "2026-12-23T21:16:51.203Z",
+      "updatedAt": "2026-12-23T21:16:51.203Z"
+    }
+  ]
+}
